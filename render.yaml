@@ -1,0 +1,14 @@
+# Render.com Blueprint — One-Click Free/Starter Isolated Demo Hosting
+services:
+  - type: web
+    name: civicpulse-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: DEMO_RESET_MINUTES
+        value: "60"
+      - key: PORT
+        value: "8080"

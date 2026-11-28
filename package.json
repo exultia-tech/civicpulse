@@ -1,0 +1,23 @@
+{
+  "name": "civicpulse",
+  "version": "1.0.0",
+  "description": "Complete open-source clone and modern replacement for GovWeb and Granicus (govAccess, OpenCities, govDelivery, govMeetings, govService). Zero vendor lock-in, WCAG 2.2 AA accessible, GCP & SharePoint ready.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "start:demo": "node src/demo-server.mjs",
+    "seed": "node src/db/seed.mjs --force",
+    "test": "node --test tests/e2e.test.mjs",
+    "export:static": "node src/cli-export.mjs",
+    "sync:sharepoint": "node deploy/sharepoint/graph-sync.mjs --dry-run"
+  },
+  "dependencies": {
+    "@oddbird/popover-polyfill": "^0.7.3",
+    "dompurify": "^3.5.0",
+    "invokers-polyfill": "^1.0.5"
+  }
+}

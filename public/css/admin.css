@@ -1,0 +1,266 @@
+/* CivicPulse Staff Admin CMS Studio Styles */
+
+.admin-body {
+  background: var(--surface-page);
+}
+
+.admin-topbar {
+  background: var(--navy-950);
+  color: var(--text-inverse);
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  border-block-end: 3px solid #ffbe2e;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+}
+
+.admin-topbar-left,
+.admin-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.admin-brand-title {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.admin-brand-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.admin-top-link {
+  color: var(--text-inverse);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.admin-top-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-inverse);
+}
+
+.admin-user-pill {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.admin-login-screen {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.admin-login-card {
+  max-inline-size: 32rem;
+  inline-size: 100%;
+  padding: 2rem;
+}
+
+.admin-login-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  color: var(--navy-900);
+}
+
+.demo-roles-box {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.demo-roles-box h2 {
+  font-size: 0.9rem;
+  margin: 0 0 0.65rem;
+  color: var(--text-secondary);
+}
+
+.demo-roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+/* Main Admin Split Layout */
+.admin-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+}
+
+@media (max-width: 900px) {
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-sidebar {
+  background: var(--surface-card);
+  border-inline-end: 1px solid var(--border-subtle);
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-group-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  padding: 0.85rem 0.6rem 0.3rem;
+}
+
+.sidebar-btn {
+  display: flex;
+  align-items: center;
+  text-align: start;
+  inline-size: 100%;
+  padding: 0.6rem 0.75rem;
+  min-block-size: 42px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sidebar-btn:hover {
+  background: var(--blue-50);
+  color: var(--navy-900);
+}
+
+.sidebar-btn[aria-current="page"] {
+  background: var(--navy-900);
+  color: var(--text-inverse);
+  border-inline-start: 4px solid #ffbe2e;
+}
+
+.admin-workspace {
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
+  max-inline-size: 82rem;
+  inline-size: 100%;
+}
+
+.admin-workspace > h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.65rem;
+  color: var(--navy-900);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1.25rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-block-end: 1.75rem;
+}
+
+.kpi-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-block-start: 4px solid var(--blue-600);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-card.savings {
+  border-block-start-color: var(--status-success);
+  background: #f3fbf6;
+}
+
+.kpi-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  margin-block-end: 1.5rem;
+}
+
+.editor-block-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block-end: 0.5rem;
+  padding: 0.5rem;
+  background: var(--surface-subtle);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+}
+
+.code-block {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 1.25rem;
+  border-block-end: 2px solid var(--border-subtle);
+  padding-block-end: 0.65rem;
+}
+
+.subtab-btn[aria-pressed="true"] {
+  background: var(--navy-900);
+  color: var(--text-inverse);
+}
+
+.wcag-issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.wcag-issue-list li {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  font-size: 0.88rem;
+}
