@@ -1,5 +1,9 @@
 /* CivicPulse Staff Admin CMS Studio Styles */
 
+[hidden] {
+  display: none !important;
+}
+
 .admin-body {
   background: var(--surface-page);
 }

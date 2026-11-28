@@ -4,6 +4,36 @@
 
 Replaces **GovWeb & Granicus** (`govAccess`, `OpenCities`, `govDelivery`, `govMeetings` / Legistar, `govService` / OpenForms, GovQA) plus **CivicRec / ActiveNet** class & facility registration in a single lightweight codebase. Runs locally in 1 second on **Node.js 22+** with built-in `node:sqlite`, deploys cleanly to **Google Cloud Run**, Fly.io, Render, or self-hosted VMs/Docker, and plugs straight into **Microsoft 365 / SharePoint Online** or **Google Cloud Storage** so agencies always own their data and storage.
 
+![CivicPulse Citizen Portal](docs/screenshots/01-citizen-portal-city.png)
+
+---
+
+## Visual Tour & Documentation
+
+Browse the complete guides in **[docs/wiki/](docs/wiki/Home.md)** (and the GitHub Wiki):
+
+- **[Citizen Portal & Universal Adaptive Modes](docs/wiki/Citizen-Portal-and-Adaptive-Modes.md)** — Municipality, HOA/Condo, and Nonprofit modes from one core
+- **[Meetings, Agendas & Public Comment](docs/wiki/Meetings-Agendas-and-Public-Comment.md)** — HTML agendas, staff reports, roll-call votes, `.ics` feeds, citizen testimony
+- **[Resident CRM & Program Registration](docs/wiki/Resident-CRM-and-Program-Registration.md)** — Household accounts, resident pricing, auto-waitlists, facility bookings, CRM 360° & segment broadcasts
+- **[Admin Studio & WCAG 2.2 AA Auditor](docs/wiki/Admin-Studio-and-WCAG-Auditor.md)** — RBAC, editorial workflow, revision rollback, executive TCO savings, source-level WCAG 2.2 AA scanner
+- **[Zero-Lock-In Portability & Deployment](docs/wiki/Zero-Lock-In-Portability-and-Deployment.md)** — Microsoft SharePoint / Graph sync, GCP Cloud Run, static failover, and hardened `DEMO_MODE=1`
+
+| Universal HOA Mode | Agendas, Staff Reports & Votes |
+| :---: | :---: |
+| ![HOA Adaptive Mode](docs/screenshots/02-adaptive-mode-hoa.png) | ![Meetings & Agendas](docs/screenshots/04-meetings-agendas.png) |
+
+| Classes, Pricing & Auto-Waitlist | Unified Household CRM Account |
+| :---: | :---: |
+| ![Classes & Events](docs/screenshots/05-programs-classes-waitlist.png) | ![Resident CRM Account](docs/screenshots/06-member-crm-account.png) |
+
+| Staff Admin Studio & TCO Savings | Automated WCAG 2.2 AA Auditor |
+| :---: | :---: |
+| ![Admin Dashboard](docs/screenshots/07-admin-dashboard-tco.png) | ![WCAG 2.2 AA Auditor](docs/screenshots/08-admin-wcag-auditor.png) |
+
+| Staff CRM 360° & Segment Broadcasts | GCP & SharePoint Portability Hub |
+| :---: | :---: |
+| ![CRM 360 & Segment Outreach](docs/screenshots/09-admin-crm-360.png) | ![GCP & SharePoint Sync](docs/screenshots/10-admin-portability-sharepoint.png) |
+
 ---
 
 ## Key Capabilities

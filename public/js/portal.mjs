@@ -176,13 +176,15 @@ function renderAdaptiveNavigation() {
     `;
   };
 
+  const navProgLabel = preset.id === 'hoa' ? 'Classes & Socials' : (preset.id === 'nonprofit' ? 'Workshops & Events' : 'Classes & Events');
+  const navNewsLabel = preset.id === 'hoa' ? 'Bulletins' : (preset.id === 'nonprofit' ? 'Impact News' : 'News Releases');
   menuEl.innerHTML = [
     '<li><a href="#home">Home</a></li>',
-    enabled.has('programs') ? `<li><a href="#programs">${escapeText(preset.id === 'city' ? 'Classes & Events' : L.programs)}</a></li>` : '',
+    enabled.has('programs') ? `<li><a href="#programs">${escapeText(navProgLabel)}</a></li>` : '',
     renderDrop('submenu-gov', preset.id === 'city' ? 'Government' : 'Governance', govKids),
     renderDrop('submenu-svc', preset.id === 'hoa' ? 'Amenities & ARC' : 'Services', svcKids),
     bizKids.length ? renderDrop('submenu-biz', preset.id === 'city' ? 'Business & Jobs' : 'Vendors & RFPs', bizKids) : '',
-    enabled.has('news') ? `<li><a href="#news">${escapeText(L.news)}</a></li>` : '',
+    enabled.has('news') ? `<li><a href="#news">${escapeText(navNewsLabel)}</a></li>` : '',
     enabled.has('calendar') ? `<li><a href="#calendar">Calendar</a></li>` : '',
     '<li><a href="#account">My Account</a></li>'
   ].join('');
