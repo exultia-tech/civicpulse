@@ -2,7 +2,7 @@
 
 **An open-source (MIT) CMS, DMS, Resident/Member CRM, and Civic Engagement Platform built to free local governments, HOAs, and nonprofits from expensive, proprietary SaaS lock-in.**
 
-Replaces **GovWeb & Granicus** (`govAccess`, `OpenCities`, `govDelivery`, `govMeetings` / Legistar, `govService` / OpenForms, GovQA) plus **CivicRec / ActiveNet** class & facility registration in a single lightweight codebase. Runs locally in 1 second on **Node.js 22+** with built-in `node:sqlite`, deploys cleanly to **Google Cloud Run**, Fly.io, Render, or self-hosted VMs/Docker, and plugs straight into **Microsoft 365 / SharePoint Online** or **Google Cloud Storage** so agencies always own their data and storage.
+Consolidates municipal web publishing, agendas & minutes, resident alerts, 311 service requests, public records (FOIA), dynamic online forms, and class/facility registration into a single lightweight codebase. Runs locally in 1 second on **Node.js 22+** with built-in `node:sqlite`, deploys cleanly to **Google Cloud Run**, Fly.io, Render, or self-hosted VMs/Docker, and plugs straight into **Microsoft 365 / SharePoint Online** or **Google Cloud Storage** so agencies always own their data and storage.
 
 ![CivicPulse Citizen Portal](docs/screenshots/01-citizen-portal-city.png)
 
@@ -38,18 +38,18 @@ Browse the complete guides in **[docs/wiki/](docs/wiki/Home.md)** (and the GitHu
 
 ## Key Capabilities
 
-| Legacy Module Replaced | CivicPulse Equivalent | Status |
+| Capability Area | What CivicPulse Includes | Status |
 | :--- | :--- | :--- |
 | **Universal Adaptive Interface** | One codebase that dynamically adapts navigation, copy, and modules across **Municipality (`city`)**, **HOA / Condo (`hoa`)**, and **Nonprofit / Membership (`nonprofit`)** modes | Built-in |
-| **Granicus govAccess / OpenCities CMS** | Structured CMS Pages, Accessible Block Inserter, Editorial Workflow (`Draft → In Review → Published → Archived`), Revision History & Rollback, RBAC | Built-in |
-| **ADA / WCAG Compliance Add-ons** | Automated Source-Level **WCAG 2.2 Level AA & Section 508 Auditor** (live pre-publish + site-wide scanner) | Built-in |
-| **Granicus govMeetings / Legistar / Agendas** | Boards & Commissions, Accessible HTML Agenda Packets, Roll-Call Vote Recording, Approved Minutes, `.ics` Downloads, Online Citizen Public Comment | Built-in |
-| **CivicRec / ActiveNet / Eventbrite CRM** | Unified Resident / Household CRM Accounts, Dependent Management, Automatic Resident vs. Non-Resident Pricing, Waitlist Auto-Promotion, Facility Booking Conflict Checks, Targeted CRM Segment Broadcasts | Built-in |
-| **Granicus govDelivery / Looped In** | Topic-based Email & SMS Subscriptions, Broadcast Composer, Auto-Triggers on Alerts/News/Agendas/Bids/Jobs, Delivery Outbox | Built-in |
-| **Granicus govService / 311** | 311 Citizen Service Request Intake, Auto Department Routing, Public Ticket Tracker (`SR-YYYY-XXXX`), Staff Resolution Queue | Built-in |
-| **Granicus GovQA / Public Records** | FOIA / Public Records Portal, Automatic 5-Business-Day Statutory SLA Calculation, Public Reading Room Archive | Built-in |
-| **GovWeb Forms / Granicus OpenForms** | Dynamic Form Builder (JSON schema fields), Accessible Citizen Renderer, Reference Receipts (`FRM-YYYY-XXXX`), Submissions Inbox | Built-in |
-| **GovWeb Alerts, Bids, Jobs, Facilities, Calendar, News, Directory & Resources** | Complete Database-Backed Civic Web Apps with RSS 2.0, iCalendar (`.ics`), CSV Downloads, and Online Vendor/Applicant Submission | Built-in |
+| **Civic CMS & Editorial Workflow** | Structured CMS Pages, Accessible Block Inserter, Editorial Workflow (`Draft → In Review → Published → Archived`), Revision History & Rollback, RBAC | Built-in |
+| **ADA / WCAG Compliance Engine** | Automated Source-Level **WCAG 2.2 Level AA & Section 508 Auditor** (live pre-publish + site-wide scanner) | Built-in |
+| **Agendas, Minutes & Public Meetings** | Boards & Commissions, Accessible HTML Agenda Packets, Roll-Call Vote Recording, Approved Minutes, `.ics` Downloads, Online Citizen Public Comment | Built-in |
+| **Unified Resident / Member CRM & Classes** | Household CRM Accounts, Dependent Management, Automatic Resident vs. Non-Resident Pricing, Waitlist Auto-Promotion, Facility Booking Conflict Checks, Targeted CRM Segment Broadcasts | Built-in |
+| **Community Alerts & Subscriptions** | Topic-based Email & SMS Subscriptions, Broadcast Composer, Auto-Triggers on Alerts/News/Agendas/Bids/Jobs, Delivery Outbox | Built-in |
+| **311 Citizen Service Requests** | 311 Service Request Intake, Auto Department Routing, Public Ticket Tracker (`SR-YYYY-XXXX`), Staff Resolution Queue | Built-in |
+| **Public Records & FOIA Portal** | FOIA / Public Records Portal, Automatic 5-Business-Day Statutory SLA Calculation, Public Reading Room Archive | Built-in |
+| **Dynamic Online Form Builder** | Dynamic Form Builder (JSON schema fields), Accessible Citizen Renderer, Reference Receipts (`FRM-YYYY-XXXX`), Submissions Inbox | Built-in |
+| **Civic Web Apps Suite** | Emergency Alerts, Procurement Bids/RFPs, Jobs, Parks & Facilities, Calendar, News Releases, Staff Directory & Resource Center with RSS 2.0, `.ics`, and CSV | Built-in |
 | **Zero-Lock-In Portability & Security** | OpenAPI 3.1 REST API, One-Click PII-Redacted Open-Data JSON Archive, Static HTML Failover Export (GCS/Cloud CDN), Microsoft SharePoint Graph Sync, Hardened Isolated `DEMO_MODE=1` Sandbox | Built-in |
 
 ---

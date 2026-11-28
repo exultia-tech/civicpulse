@@ -28,7 +28,7 @@ export function renderAdminConsoleHtml(db) {
       <span class="brand-seal" aria-hidden="true">CP</span>
       <div>
         <strong class="admin-brand-title">CivicPulse Studio</strong>
-        <span class="admin-brand-sub">${escapeHtml(siteName)} · Open-Source Replacement for GovWeb &amp; Granicus</span>
+        <span class="admin-brand-sub">${escapeHtml(siteName)} · Open-Source Civic CMS, DMS &amp; CRM</span>
       </div>
     </div>
     <div class="admin-topbar-right">
@@ -74,25 +74,25 @@ export function renderAdminConsoleHtml(db) {
   <!-- Authenticated Admin Workspace -->
   <div id="admin-shell" class="admin-shell" hidden>
     <nav class="admin-sidebar" aria-label="Admin Modules">
-      <div class="sidebar-group-label">Core CMS (govAccess)</div>
+      <div class="sidebar-group-label">Core CMS</div>
       <button type="button" class="sidebar-btn" data-tab="dashboard" aria-current="page">Dashboard &amp; TCO</button>
       <button type="button" class="sidebar-btn" data-tab="pages">Pages &amp; Workflow</button>
       <button type="button" class="sidebar-btn" data-tab="accessibility">WCAG 2.2 AA Auditor</button>
       <button type="button" class="sidebar-btn" data-tab="menus">Menus &amp; Navigation</button>
 
       <div class="sidebar-group-label">Meetings &amp; Outreach</div>
-      <button type="button" class="sidebar-btn" data-tab="meetings">Agendas &amp; Votes (govMeetings)</button>
+      <button type="button" class="sidebar-btn" data-tab="meetings">Agendas, Minutes &amp; Votes</button>
       <button type="button" class="sidebar-btn" data-tab="alerts">Emergency Alerts</button>
-      <button type="button" class="sidebar-btn" data-tab="communications">Looped In (govDelivery)</button>
+      <button type="button" class="sidebar-btn" data-tab="communications">Alerts &amp; Broadcasts</button>
 
       <div class="sidebar-group-label">Resident / Member CRM</div>
       <button type="button" class="sidebar-btn" data-tab="crm">CRM 360° &amp; Segment Outreach</button>
       <button type="button" class="sidebar-btn" data-tab="programs">Classes, Rosters &amp; Bookings</button>
 
       <div class="sidebar-group-label">Citizen Services</div>
-      <button type="button" class="sidebar-btn" data-tab="requests">311 &amp; FOIA Cases (govService)</button>
-      <button type="button" class="sidebar-btn" data-tab="forms">Form Builder (OpenForms)</button>
-      <button type="button" class="sidebar-btn" data-tab="apps">GovWeb Apps (Bids/Jobs/News)</button>
+      <button type="button" class="sidebar-btn" data-tab="requests">311 &amp; FOIA Cases</button>
+      <button type="button" class="sidebar-btn" data-tab="forms">Online Form Builder</button>
+      <button type="button" class="sidebar-btn" data-tab="apps">Civic Apps (Bids/Jobs/News)</button>
 
       <div class="sidebar-group-label">Zero Lock-In &amp; Admin</div>
       <button type="button" class="sidebar-btn" data-tab="portability">GCP &amp; SharePoint Portability</button>

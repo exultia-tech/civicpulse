@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT_DIR = path.resolve(__dirname, '../..');
-export const DEFAULT_DB_PATH = process.env.OPENGOVWEB_DB || path.join(ROOT_DIR, 'data', 'opengovweb.sqlite');
+export const DEFAULT_DB_PATH = process.env.CIVICPULSE_DB || path.join(ROOT_DIR, 'data', 'civicpulse.sqlite');
 
 let _db = null;
 
@@ -59,7 +59,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Dynamic Navigation Menus (GovWeb Menus)
+    -- Dynamic Navigation Menus
     CREATE TABLE IF NOT EXISTS menu_items (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       location TEXT NOT NULL DEFAULT 'primary' CHECK(location IN ('primary','footer','quick_links')),
@@ -70,7 +70,7 @@ export function initSchema(db) {
       visible INTEGER NOT NULL DEFAULT 1
     );
 
-    -- CMS Pages (govAccess / OpenCities) with Approval Workflow
+    -- CMS Pages with Editorial Approval Workflow
     CREATE TABLE IF NOT EXISTS pages (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT UNIQUE NOT NULL,
@@ -103,7 +103,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Emergency & Public Alerts (GovWeb Alerts)
+    -- Emergency & Public Alerts
     CREATE TABLE IF NOT EXISTS alerts (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
@@ -117,7 +117,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- News Releases & Press Room (GovWeb News Releases)
+    -- News Releases & Press Room
     CREATE TABLE IF NOT EXISTS news_releases (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT UNIQUE NOT NULL,
@@ -131,7 +131,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Public Meetings (govMeetings / Legistar / Agendas & Minutes)
+    -- Public Meetings, Agendas & Minutes
     CREATE TABLE IF NOT EXISTS meetings (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       external_id TEXT NOT NULL DEFAULT '',
@@ -191,7 +191,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Community & Municipal Calendar (GovWeb Calendar)
+    -- Community & Municipal Calendar
     CREATE TABLE IF NOT EXISTS calendar_events (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
@@ -206,7 +206,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Bids & RFPs (GovWeb Bids)
+    -- Procurement Bids & RFPs
     CREATE TABLE IF NOT EXISTS bids (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       bid_number TEXT UNIQUE NOT NULL,
@@ -234,7 +234,7 @@ export function initSchema(db) {
       submitted_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Municipal Jobs & Careers (GovWeb Jobs)
+    -- Municipal Jobs & Careers
     CREATE TABLE IF NOT EXISTS jobs (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       job_code TEXT UNIQUE NOT NULL,
@@ -262,7 +262,7 @@ export function initSchema(db) {
       submitted_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Public Facilities & Parks (GovWeb Facilities)
+    -- Public Facilities & Parks
     CREATE TABLE IF NOT EXISTS facilities (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL,
@@ -277,7 +277,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Staff & Elected Officials Directory (GovWeb Staff Directory)
+    -- Staff & Elected Officials Directory
     CREATE TABLE IF NOT EXISTS staff_directory (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       full_name TEXT NOT NULL,
@@ -291,7 +291,7 @@ export function initSchema(db) {
       sort_order INTEGER NOT NULL DEFAULT 0
     );
 
-    -- Resource Directory & Document Center (GovWeb Resource Directory)
+    -- Resource Directory & Document Center
     CREATE TABLE IF NOT EXISTS resources (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT NOT NULL,
@@ -305,7 +305,7 @@ export function initSchema(db) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Dynamic Form Builder (GovWeb Forms / Granicus OpenForms)
+    -- Dynamic Online Form Builder
     CREATE TABLE IF NOT EXISTS forms (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT UNIQUE NOT NULL,
@@ -329,7 +329,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- 311 Citizen Service Requests (govService)
+    -- 311 Citizen Service Requests
     CREATE TABLE IF NOT EXISTS service_requests (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       ticket_code TEXT UNIQUE NOT NULL,
@@ -348,7 +348,7 @@ export function initSchema(db) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- FOIA / Public Records Requests (Granicus GovQA / Public Records)
+    -- FOIA / Public Records Requests
     CREATE TABLE IF NOT EXISTS foia_requests (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       tracking_code TEXT UNIQUE NOT NULL,
@@ -365,7 +365,7 @@ export function initSchema(db) {
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- govDelivery / GovWeb "Looped In" Notification Topics
+    -- Community Alert Notification Topics
     CREATE TABLE IF NOT EXISTS subscription_topics (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       slug TEXT UNIQUE NOT NULL,
@@ -451,7 +451,7 @@ export function initSchema(db) {
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
 
-    -- Classes, Recreation Programs, Community Events & Workshops (CivicRec / ActiveNet / Eventbrite replacement)
+    -- Classes, Recreation Programs, Community Events & Workshops
     CREATE TABLE IF NOT EXISTS programs (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       code TEXT UNIQUE NOT NULL,
@@ -509,7 +509,7 @@ export function initSchema(db) {
     );
   `);
 
-  // Safe migrations for existing SQLite databases created before IQM2 archive columns were added
+  // Safe migrations for existing SQLite databases created before archive columns were added
   const ensureColumns = (table, cols) => {
     const existing = new Set(db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name));
     for (const [name, def] of cols) {

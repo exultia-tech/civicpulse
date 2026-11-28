@@ -79,7 +79,7 @@ export function buildSharePointSyncPlan(db, config = {}) {
     },
     listsAndLibraries: [
       {
-        sourceModule: 'CMS Pages (govAccess)',
+        sourceModule: 'CMS Pages',
         sharePointTarget: 'Site Pages Library (/SitePages)',
         graphEndpoint: 'POST /sites/{site-id}/pages',
         recordCount: pages.length,
@@ -92,7 +92,7 @@ export function buildSharePointSyncPlan(db, config = {}) {
         }))
       },
       {
-        sourceModule: 'Agendas & Minutes (govMeetings)',
+        sourceModule: 'Agendas & Minutes',
         sharePointTarget: 'Public Meetings List (/Lists/PublicMeetings)',
         graphEndpoint: 'POST /sites/{site-id}/lists/{list-id}/items',
         recordCount: meetings.length,

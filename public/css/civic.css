@@ -54,7 +54,7 @@
   font-size: 0.82rem;
 }
 
-/* Emergency & Public Alerts Bar (GovWeb Alerts) */
+/* Emergency & Public Alerts Bar */
 .alerts-region {
   display: flex;
   flex-direction: column;

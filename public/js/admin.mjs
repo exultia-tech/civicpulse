@@ -168,11 +168,11 @@ async function renderDashboard() {
     <div class="kpi-grid">
       <div class="kpi-card savings">
         <div class="kpi-num">$${savings.annualSavingsUsd.toLocaleString()}/yr</div>
-        <div class="kpi-label">Annual Savings vs GovWeb/Granicus ($${savings.fiveYearSavingsUsd.toLocaleString()} / 5 yr)</div>
+        <div class="kpi-label">Estimated Annual SaaS Savings ($${savings.fiveYearSavingsUsd.toLocaleString()} / 5 yr)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-num">${boot.stats.publishedPages} Live · ${pendingPages} In Review</div>
-        <div class="kpi-label">CMS Pages (govAccess)</div>
+        <div class="kpi-label">CMS Pages</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-num">${boot.stats.avgWcagScore}/100</div>
@@ -184,7 +184,7 @@ async function renderDashboard() {
       </div>
       <div class="kpi-card">
         <div class="kpi-num">${boot.stats.subscribers}</div>
-        <div class="kpi-label">Looped In / govDelivery Subscribers</div>
+        <div class="kpi-label">Alert Subscribers</div>
       </div>
     </div>
 
@@ -250,7 +250,7 @@ function switchTab(tabName) {
 // ==================== 2. CMS PAGES & EDITORIAL WORKFLOW ====================
 
 async function renderPagesTab() {
-  headingEl.textContent = 'CMS Pages, Block Editor & Approval Workflow (govAccess)';
+  headingEl.textContent = 'CMS Pages, Block Editor & Approval Workflow';
   document.title = 'Pages & Workflow | CivicPulse Studio';
   const { pages } = await api('/api/v1/pages?all=1');
 
@@ -453,7 +453,7 @@ async function renderAccessibilityTab() {
 
   contentEl.innerHTML = `
     <div class="admin-toolbar">
-      <p style="margin:0;color:var(--text-secondary);">Source-level compliance auditing replaces expensive third-party overlays (AudioEye/Monsido). Audited at ${escapeText(report.auditedAt)}.</p>
+      <p style="margin:0;color:var(--text-secondary);">Source-level HTML compliance auditing built directly into the CMS — no third-party overlays required. Audited at ${escapeText(report.auditedAt)}.</p>
       <button type="button" class="btn btn-primary" id="btn-rerun-wcag">Re-Scan Entire Site</button>
     </div>
 
@@ -497,10 +497,10 @@ async function renderAccessibilityTab() {
   }
 }
 
-// ==================== 4. MENUS & NAVIGATION (GovWeb Menus) ====================
+// ==================== 4. MENUS & NAVIGATION ====================
 
 async function renderMenusTab() {
-  headingEl.textContent = 'Navigation & Mega-Menu Manager (GovWeb Menus)';
+  headingEl.textContent = 'Navigation & Mega-Menu Manager';
   document.title = 'Menus | CivicPulse Studio';
   const { items } = await api('/api/v1/menus');
   const roots = items.filter((i) => i.location === 'primary' && !i.parent_id);
@@ -557,10 +557,10 @@ async function renderMenusTab() {
   }
 }
 
-// ==================== 5. PUBLIC MEETINGS, AGENDAS & VOTES (govMeetings) ====================
+// ==================== 5. PUBLIC MEETINGS, AGENDAS & VOTES ====================
 
 async function renderMeetingsTab() {
-  headingEl.textContent = 'Public Meetings, Agendas, Minutes & Roll-Call Votes (govMeetings)';
+  headingEl.textContent = 'Public Meetings, Agendas, Minutes & Roll-Call Votes';
   document.title = 'Meetings | CivicPulse Studio';
   const { meetings } = await api('/api/v1/meetings');
 
@@ -601,7 +601,7 @@ async function renderMeetingsTab() {
         </div>
         <div class="field"><label for="mt-loc">Location</label><input id="mt-loc" name="location" value="City Hall Council Chambers, 100 Civic Plaza"></div>
         <div class="field"><label for="mt-sum">Agenda Packet Summary</label><textarea id="mt-sum" name="packet_summary"></textarea></div>
-        <div class="check-row"><input type="checkbox" id="mt-notify" name="notify_subscribers" value="1" checked><label for="mt-notify">Auto-notify <strong>council-agendas</strong> Looped In / govDelivery subscribers</label></div>
+        <div class="check-row"><input type="checkbox" id="mt-notify" name="notify_subscribers" value="1" checked><label for="mt-notify">Auto-notify <strong>council-agendas</strong> alert subscribers</label></div>
         <div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-top:1rem;">
           <button type="button" class="btn btn-ghost" id="mt-cancel">Cancel</button>
           <button type="submit" class="btn btn-primary">Create Meeting</button>
@@ -710,10 +710,10 @@ async function openMeetingManager(meetingId) {
   });
 }
 
-// ==================== 6. EMERGENCY & PUBLIC ALERTS (GovWeb Alerts) ====================
+// ==================== 6. EMERGENCY & PUBLIC ALERTS ====================
 
 async function renderAlertsTab() {
-  headingEl.textContent = 'Emergency & Public Alert Banners (GovWeb Alerts)';
+  headingEl.textContent = 'Emergency & Public Alert Banners';
   document.title = 'Emergency Alerts | CivicPulse Studio';
   const { alerts } = await api('/api/v1/alerts?all=1');
 
@@ -726,7 +726,7 @@ async function renderAlertsTab() {
           <div class="field"><label for="al-title">Alert Headline <span class="req-mark">*</span></label><input id="al-title" name="title" required></div>
           <div class="field"><label for="al-msg">Message <span class="req-mark">*</span></label><textarea id="al-msg" name="message" required></textarea></div>
           <div class="field"><label for="al-url">Action Link URL (Optional)</label><input id="al-url" name="link_url" placeholder="#page/water-and-utilities"></div>
-          <div class="check-row"><input type="checkbox" id="al-notify" name="notify_subscribers" value="1" checked><label for="al-notify">Immediately fan out SMS + Email via <strong>Looped In (govDelivery)</strong></label></div>
+          <div class="check-row"><input type="checkbox" id="al-notify" name="notify_subscribers" value="1" checked><label for="al-notify">Immediately fan out SMS + Email via <strong>Community Alert Broadcasts</strong></label></div>
           <button type="submit" class="btn btn-danger">Publish Alert Now</button>
         </form>
       </section>
@@ -768,10 +768,10 @@ async function renderAlertsTab() {
   }
 }
 
-// ==================== 7. COMMUNICATIONS & LOOPED IN (govDelivery) ====================
+// ==================== 7. COMMUNICATIONS & BROADCASTS ====================
 
 async function renderCommsTab() {
-  headingEl.textContent = 'Looped In Citizen Broadcasts & Subscribers (govDelivery)';
+  headingEl.textContent = 'Community Alert Broadcasts & Subscribers';
   document.title = 'Communications | CivicPulse Studio';
   const [topicsRes, subsRes, bcastRes] = await Promise.all([
     api('/api/v1/subscriptions/topics'),
@@ -858,7 +858,7 @@ async function renderCommsTab() {
 // ==================== 8. 311 SERVICE REQUESTS & FOIA QUEUE ====================
 
 async function renderRequestsTab() {
-  headingEl.textContent = '311 Citizen Service Requests & FOIA Records Queue (govService)';
+  headingEl.textContent = '311 Citizen Service Requests & FOIA Records Queue';
   document.title = '311 & FOIA Cases | CivicPulse Studio';
   const [srRes, foiaRes] = await Promise.all([api('/api/v1/service-requests'), api('/api/v1/foia')]);
 
@@ -941,10 +941,10 @@ async function renderRequestsTab() {
   }
 }
 
-// ==================== 9. DYNAMIC FORM BUILDER (OpenForms) ====================
+// ==================== 9. DYNAMIC FORM BUILDER ====================
 
 async function renderFormsTab() {
-  headingEl.textContent = 'Dynamic Form Builder & Submissions (GovWeb Forms / OpenForms)';
+  headingEl.textContent = 'Dynamic Online Form Builder & Submissions';
   document.title = 'Form Builder | CivicPulse Studio';
   const [formsRes, subsRes] = await Promise.all([api('/api/v1/forms'), api('/api/v1/form-submissions')]);
 
@@ -1016,11 +1016,11 @@ async function renderFormsTab() {
   });
 }
 
-// ==================== 10. GOVWEB APPS HUB (News, Bids, Jobs, Calendar, Facilities, Staff, Resources) ====================
+// ==================== 10. CIVIC APPS HUB (News, Bids, Jobs, Calendar, Facilities, Staff, Resources) ====================
 
 async function renderAppsTab() {
-  headingEl.textContent = 'GovWeb Municipal Web Apps Manager';
-  document.title = 'GovWeb Apps | CivicPulse Studio';
+  headingEl.textContent = 'Civic Web Apps Manager';
+  document.title = 'Civic Apps | CivicPulse Studio';
   const tabs = [
     ['news', 'News Releases'],
     ['bids', 'Bids & RFPs'],
@@ -1032,7 +1032,7 @@ async function renderAppsTab() {
   ];
 
   contentEl.innerHTML = `
-    <div class="subtab-bar" role="group" aria-label="GovWeb App Modules">
+    <div class="subtab-bar" role="group" aria-label="Civic App Modules">
       ${tabs.map(([id, lbl]) => `<button type="button" class="btn btn-ghost btn-sm subtab-btn" data-sub="${id}" aria-pressed="${currentAppsSubtab === id}">${lbl}</button>`).join('')}
     </div>
     <div id="apps-sub-body">Loading...</div>
@@ -1175,17 +1175,17 @@ async function renderAppsTab() {
 async function renderPortabilityTab() {
   headingEl.textContent = 'Zero-Lock-In Portability: GCP Cloud Run & Microsoft SharePoint Hub';
   document.title = 'Cloud Portability | CivicPulse Studio';
-  const [gcp, sp, granicusArch] = await Promise.all([
+  const [gcp, sp, archiveVault] = await Promise.all([
     api('/api/v1/integrations/gcp-blueprint'),
     api('/api/v1/integrations/sharepoint-plan'),
-    api('/api/v1/archive/granicus').catch(() => ({ available: false }))
+    api('/api/v1/archive/vault').catch(() => ({ available: false }))
   ]);
 
   contentEl.innerHTML = `
     <div class="panel-grid">
       <section class="card">
         <h2>One-Click Zero-Lock-In Data &amp; Static Exports</h2>
-        <p>Unlike Granicus govAccess or GovWeb — which lock your templates and apps behind proprietary SaaS contracts — CivicPulse lets your agency leave or failover to static cloud hosting in seconds.</p>
+        <p>Unlike proprietary municipal SaaS suites that lock your templates and records behind recurring contracts, CivicPulse lets your agency export everything or failover to static cloud hosting in seconds.</p>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.5rem;">
           <a class="btn btn-primary btn-sm" href="/api/v1/export/json">Download Complete Open-Data JSON</a>
           <button type="button" class="btn btn-secondary btn-sm" id="btn-build-static">Build Static HTML Failover Site (GCS/CDN)</button>
@@ -1205,19 +1205,19 @@ ${escapeText(gcp.staticFailoverCommand)}</div>
       </section>
     </div>
 
-    ${granicusArch.available ? `
+    ${archiveVault.available ? `
       <section class="card" style="margin-bottom:1.5rem;">
-        <h2>Imported Historical Legislative Archive (${escapeText(granicusArch.summary.yearSpan)})</h2>
-        <p>Standalone vendor-independent archive stored in <code>${escapeText(granicusArch.vaultPath)}</code>.</p>
+        <h2>Imported Historical Legislative Archive (${escapeText(archiveVault.summary.yearSpan)})</h2>
+        <p>Standalone vendor-independent archive stored in <code>${escapeText(archiveVault.vaultPath)}</code>.</p>
         <div class="kpi-grid" style="margin-block:0.75rem 1rem;">
-          <div class="kpi-card"><div class="kpi-num">${granicusArch.summary.totalMeetings.toLocaleString()}</div><div class="kpi-label">Meetings Preserved</div></div>
-          <div class="kpi-card"><div class="kpi-num">${granicusArch.summary.totalAgendaItems.toLocaleString()}</div><div class="kpi-label">Agenda Items</div></div>
-          <div class="kpi-card"><div class="kpi-num">${granicusArch.summary.totalLegislativeDossiers.toLocaleString()}</div><div class="kpi-label">Full Staff Reports</div></div>
-          <div class="kpi-card"><div class="kpi-num">${granicusArch.summary.totalDocumentLinks.toLocaleString()}</div><div class="kpi-label">Document &amp; Video URLs</div></div>
-          <div class="kpi-card savings"><div class="kpi-num">${granicusArch.summary.localPdfsDownloaded} (${granicusArch.summary.localPdfsSizeMb} MB)</div><div class="kpi-label">Offline Minutes PDFs</div></div>
+          <div class="kpi-card"><div class="kpi-num">${archiveVault.summary.totalMeetings.toLocaleString()}</div><div class="kpi-label">Meetings Preserved</div></div>
+          <div class="kpi-card"><div class="kpi-num">${archiveVault.summary.totalAgendaItems.toLocaleString()}</div><div class="kpi-label">Agenda Items</div></div>
+          <div class="kpi-card"><div class="kpi-num">${archiveVault.summary.totalLegislativeDossiers.toLocaleString()}</div><div class="kpi-label">Full Staff Reports</div></div>
+          <div class="kpi-card"><div class="kpi-num">${archiveVault.summary.totalDocumentLinks.toLocaleString()}</div><div class="kpi-label">Document &amp; Video URLs</div></div>
+          <div class="kpi-card savings"><div class="kpi-num">${archiveVault.summary.localPdfsDownloaded} (${archiveVault.summary.localPdfsSizeMb} MB)</div><div class="kpi-label">Offline Minutes PDFs</div></div>
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.85rem;">
-          ${granicusArch.downloads.map((d) => `<a class="btn btn-secondary btn-sm" href="${escapeText(d.url)}">${escapeText(d.label)}</a>`).join('')}
+          ${archiveVault.downloads.map((d) => `<a class="btn btn-secondary btn-sm" href="${escapeText(d.url)}">${escapeText(d.label)}</a>`).join('')}
         </div>
       </section>
     ` : ''}

@@ -1,6 +1,6 @@
 /**
  * Built-in WCAG 2.2 AA & Section 508 Automated Accessibility Scanner.
- * Replaces expensive third-party overlays (AudioEye / Monsido / Siteimprove) with genuine source-level auditing.
+ * Replaces expensive third-party accessibility overlays with genuine source-level HTML auditing.
  */
 
 const GENERIC_LINK_TEXTS = new Set([

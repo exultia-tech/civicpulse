@@ -308,7 +308,7 @@ async function renderHomeView() {
   ]);
   const stats = state.bootstrap.stats;
   const legacyCost = Number(state.bootstrap.settings.legacy_cms_cost_annual || 58000);
-  const cloudCost = Number(state.bootstrap.settings.opengovweb_cloud_cost_annual || 420);
+  const cloudCost = Number(state.bootstrap.settings.civicpulse_cloud_cost_annual || 420);
   const annualSavings = Math.max(0, legacyCost - cloudCost).toLocaleString();
 
   viewRoot.innerHTML = `
@@ -444,7 +444,7 @@ async function renderHomeView() {
       <div class="section-header">
         <div>
           <h2 id="home-pages-heading">Department Guides &amp; Civic Services</h2>
-          <p>Managed via CivicPulse CMS (govAccess replacement) with built-in WCAG 2.2 AA auditing.</p>
+          <p>Managed via CivicPulse CMS with built-in WCAG 2.2 AA auditing.</p>
         </div>
         <a class="btn btn-secondary btn-sm" href="#pages">Browse All Pages</a>
       </div>
@@ -549,7 +549,7 @@ async function renderMeetingsView(selectedId = null) {
           ${meeting.packet_url ? `<a class="btn btn-secondary btn-sm" href="${escapeText(meeting.packet_url)}" target="_blank" rel="noopener noreferrer">Full Packet PDF</a>` : ''}
           ${meeting.brief_minutes_url ? `<a class="btn btn-secondary btn-sm" href="${escapeText(meeting.brief_minutes_url)}" target="_blank" rel="noopener noreferrer">Brief Minutes PDF</a>` : ''}
           ${meeting.minutes_pdf_url ? `<a class="btn btn-secondary btn-sm" href="${escapeText(meeting.minutes_pdf_url)}" target="_blank" rel="noopener noreferrer">Official Minutes PDF</a>` : ''}
-          ${meeting.local_minutes_path ? `<a class="btn btn-primary btn-sm" href="/api/v1/archive/granicus/pdf/${encodeURIComponent(meeting.local_minutes_path)}" target="_blank" rel="noopener noreferrer">Local Offline Minutes PDF</a>` : ''}
+          ${meeting.local_minutes_path ? `<a class="btn btn-primary btn-sm" href="/api/v1/archive/vault/pdf/${encodeURIComponent(meeting.local_minutes_path)}" target="_blank" rel="noopener noreferrer">Local Offline Minutes PDF</a>` : ''}
           ${meeting.video_url ? `<a class="btn btn-ghost btn-sm" href="${escapeText(meeting.video_url)}" target="_blank" rel="noopener noreferrer">Audio / Video</a>` : ''}
         </div>
       </div>
@@ -700,7 +700,7 @@ async function renderMeetingsView(selectedId = null) {
 
   const [data, archRes] = await Promise.all([
     api(`/api/v1/meetings?${qs.toString()}`),
-    api('/api/v1/archive/granicus').catch(() => ({ available: false }))
+    api('/api/v1/archive/vault').catch(() => ({ available: false }))
   ]);
 
   viewRoot.innerHTML = `
@@ -710,9 +710,9 @@ async function renderMeetingsView(selectedId = null) {
         <p>Open-source replacement for legacy municipal meeting portals. Showing <strong>${data.total.toLocaleString()}</strong> archived meetings across <strong>${data.years.length}</strong> years and <strong>${data.bodies.length}</strong> governing bodies.</p>
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        ${archRes.available ? `<a class="btn btn-primary btn-sm" href="/api/v1/archive/granicus/file/meetings-all.csv">Full Archive CSV</a>
-        <a class="btn btn-secondary btn-sm" href="/api/v1/archive/granicus/file/agenda-items-all.csv">All Agenda Items CSV</a>
-        <a class="btn btn-secondary btn-sm" href="/api/v1/archive/granicus/file/documents-manifest.csv">All PDFs Manifest CSV</a>` : `<a class="btn btn-secondary btn-sm" href="/api/v1/export/csv/meetings">Export CSV</a>`}
+        ${archRes.available ? `<a class="btn btn-primary btn-sm" href="/api/v1/archive/vault/file/meetings-all.csv">Full Archive CSV</a>
+        <a class="btn btn-secondary btn-sm" href="/api/v1/archive/vault/file/agenda-items-all.csv">All Agenda Items CSV</a>
+        <a class="btn btn-secondary btn-sm" href="/api/v1/archive/vault/file/documents-manifest.csv">All PDFs Manifest CSV</a>` : `<a class="btn btn-secondary btn-sm" href="/api/v1/export/csv/meetings">Export CSV</a>`}
         <a class="btn btn-ghost btn-sm" href="/feeds/calendar.ics">Subscribe (.ics)</a>
       </div>
     </div>
@@ -779,7 +779,7 @@ async function renderMeetingsView(selectedId = null) {
                   ${m.packet_url ? `<a class="badge badge-neutral" href="${escapeText(m.packet_url)}" target="_blank" rel="noopener noreferrer">Packet</a>` : ''}
                   ${m.brief_minutes_url ? `<a class="badge badge-neutral" href="${escapeText(m.brief_minutes_url)}" target="_blank" rel="noopener noreferrer">Brief Min</a>` : ''}
                   ${m.minutes_pdf_url ? `<a class="badge badge-info" href="${escapeText(m.minutes_pdf_url)}" target="_blank" rel="noopener noreferrer">Minutes PDF</a>` : ''}
-                  ${m.local_minutes_path ? `<a class="badge badge-success" href="/api/v1/archive/granicus/pdf/${encodeURIComponent(m.local_minutes_path)}" target="_blank" rel="noopener noreferrer">Offline PDF</a>` : ''}
+                  ${m.local_minutes_path ? `<a class="badge badge-success" href="/api/v1/archive/vault/pdf/${encodeURIComponent(m.local_minutes_path)}" target="_blank" rel="noopener noreferrer">Offline PDF</a>` : ''}
                   ${m.video_url ? `<a class="badge badge-warning" href="${escapeText(m.video_url)}" target="_blank" rel="noopener noreferrer">Video</a>` : ''}
                 </div>
               </td>
@@ -830,7 +830,7 @@ async function renderServices311View() {
     <div class="section-header">
       <div>
         <h1 id="main-heading" tabindex="-1">311 Citizen Service Request Portal</h1>
-        <p>Report non-emergency neighborhood issues (potholes, streetlights, water, parks, ADA barriers) and track department resolution live — replacing Granicus govService.</p>
+        <p>Report non-emergency neighborhood issues (potholes, streetlights, water, parks, ADA barriers) and track department resolution live.</p>
       </div>
       <a class="btn btn-secondary btn-sm" href="/api/v1/export/csv/service_requests">Open Data CSV</a>
     </div>
@@ -977,7 +977,7 @@ async function renderFoiaView() {
     <div class="section-header">
       <div>
         <h1 id="main-heading" tabindex="-1">FOIA &amp; Public Records Center</h1>
-        <p>Submit statutory public records requests with automatic 5-business-day SLA tracking and browse publicly released records — replacing Granicus GovQA.</p>
+        <p>Submit statutory public records requests with automatic 5-business-day SLA tracking and browse publicly released records.</p>
       </div>
       <a class="btn btn-secondary btn-sm" href="/api/v1/export/csv/foia_requests">Public Releases CSV</a>
     </div>
@@ -1089,7 +1089,7 @@ async function renderFormsView() {
     <div class="section-header">
       <div>
         <h1 id="main-heading" tabindex="-1">Online Civic Forms &amp; Permits</h1>
-        <p>Dynamic accessible digital forms managed in CivicPulse — replacing GovWeb Forms and Granicus OpenForms.</p>
+        <p>Dynamic accessible digital forms managed in CivicPulse with instant receipt tracking.</p>
       </div>
     </div>
     <div class="card-grid">
@@ -1512,13 +1512,13 @@ async function renderResourcesView() {
 
 async function renderSubscribeView() {
   heroEl.hidden = true;
-  setPageTitle('Looped In — Citizen Notifications');
+  setPageTitle('Community Alerts — Email & SMS Subscriptions');
   const topics = state.bootstrap.topics || [];
   viewRoot.innerHTML = `
     <div class="section-header">
       <div>
-        <h1 id="main-heading" tabindex="-1">Looped In — Email &amp; SMS Alert Subscriptions</h1>
-        <p>Open-source replacement for Granicus govDelivery &amp; GovWeb Looped In. Subscribe only to the civic topics you care about.</p>
+        <h1 id="main-heading" tabindex="-1">Community Alerts — Email &amp; SMS Subscriptions</h1>
+        <p>Choose email or SMS updates only for the community topics you care about.</p>
       </div>
     </div>
     <section class="card" style="max-inline-size:44rem;">
@@ -1694,7 +1694,7 @@ document.getElementById('btn-council-brief')?.addEventListener('click', () => {
   const st = state.bootstrap?.stats || {};
   openModal('Executive Brief: Why Open Source Beats Legacy Municipal SaaS', `
     <div class="notice-box success" style="margin-top:0;">
-      <strong>Bottom Line:</strong> CivicPulse replaces <strong>GovWeb + Granicus govMeetings + CivicRec/ActiveNet + SeeClickFix + GovQA + govDelivery</strong> with a single MIT-licensed platform running on standard cloud or existing Microsoft 365 / SharePoint infrastructure — <strong>$0/year in software licensing</strong> and <strong>zero vendor lock-in</strong>.
+      <strong>Bottom Line:</strong> CivicPulse consolidates <strong>CMS publishing, public meetings, class &amp; facility registration, 311 tickets, FOIA records, online forms, and community alerts</strong> into a single MIT-licensed platform running on standard cloud or existing Microsoft 365 / SharePoint infrastructure — <strong>$0/year in software licensing</strong> and <strong>zero vendor lock-in</strong>.
     </div>
     <h2 style="font-size:1.05rem;color:var(--navy-900);margin:1rem 0 0.5rem;">What Is Included in This Live Sandbox</h2>
     <ul style="margin:0 0 1rem;padding-inline-start:1.25rem;display:grid;gap:0.35rem;">

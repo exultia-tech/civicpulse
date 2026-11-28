@@ -174,12 +174,12 @@ export function renderCitizenPortalHtml(db) {
         <p><strong id="footer-phone">${escapeHtml(settings.phone || '')}</strong> · <a id="footer-email" href="mailto:${escapeHtml(settings.email || '')}">${escapeHtml(settings.email || '')}</a></p>
       </div>
       <div>
-        <h2>Citizen Apps (GovWeb + Granicus Parity)</h2>
+        <h2>Citizen Services &amp; Civic Apps</h2>
         <ul>
-          <li><a href="#meetings">Agendas, Minutes &amp; Votes (govMeetings)</a></li>
-          <li><a href="#services">311 Service Requests (govService)</a></li>
-          <li><a href="#subscribe">Looped In Notifications (govDelivery)</a></li>
-          <li><a href="#forms">Online Civic Forms (OpenForms)</a></li>
+          <li><a href="#meetings">Agendas, Minutes &amp; Votes</a></li>
+          <li><a href="#services">311 Service Requests</a></li>
+          <li><a href="#subscribe">Community Alert Subscriptions</a></li>
+          <li><a href="#forms">Online Civic Forms</a></li>
           <li><a href="#foia">FOIA &amp; Public Records</a></li>
         </ul>
       </div>

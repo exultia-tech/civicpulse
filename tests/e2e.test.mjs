@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 
 // Use an isolated temporary SQLite database for automated tests
-const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'opengovweb-test-'));
-process.env.OPENGOVWEB_DB = path.join(tmpDir, 'test.sqlite');
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'civicpulse-test-'));
+process.env.CIVICPULSE_DB = path.join(tmpDir, 'test.sqlite');
 
 const { createAppServer } = await import('../src/server.mjs');
 const { closeDb } = await import('../src/db/schema.mjs');
@@ -82,7 +82,7 @@ describe('CivicPulse End-to-End Test Suite', () => {
     assert.match(calIcs.body, /BEGIN:VEVENT/);
   });
 
-  it('handles citizen submissions: 311 Service Request, FOIA, Dynamic Form, Public Comment, Bid, Job, Looped In', async () => {
+  it('handles citizen submissions: 311 Service Request, FOIA, Dynamic Form, Public Comment, Bid, Job, Community Alerts', async () => {
     // 311 Ticket + Tracking Lookup
     const sr = await req('/api/v1/service-requests', {
       method: 'POST',
@@ -142,7 +142,7 @@ describe('CivicPulse End-to-End Test Suite', () => {
     });
     assert.equal(comment.status, 201);
 
-    // Looped In Subscription
+    // Community Alert Subscription
     const sub = await req('/api/v1/subscriptions', {
       method: 'POST',
       body: JSON.stringify({
@@ -207,7 +207,7 @@ describe('CivicPulse End-to-End Test Suite', () => {
     assert.ok(siteAudit.body.totalItems >= 5);
   });
 
-  it('supports zero-lock-in exports, GCP blueprint, SharePoint Graph sync plan, and govDelivery broadcast', async () => {
+  it('supports zero-lock-in exports, GCP blueprint, SharePoint Graph sync plan, and community alert broadcast', async () => {
     const jsonExport = await req('/api/v1/export/json');
     assert.equal(jsonExport.status, 200);
     assert.equal(jsonExport.body.schema, 'civicpulse-portable-archive/v1');
@@ -232,7 +232,7 @@ describe('CivicPulse End-to-End Test Suite', () => {
       body: JSON.stringify({
         topic_slug: 'emergency-alerts',
         subject: 'Test Drill Broadcast',
-        body: 'Confirming Looped In fan-out delivery.',
+        body: 'Confirming community alert fan-out delivery.',
         channel: 'both'
       })
     });
@@ -340,11 +340,11 @@ describe('CivicPulse End-to-End Test Suite', () => {
       '/css/%2e%2e/%2e%2e/package.json',
       '/C:/Windows/win.ini',
       '/%E0%A4%A',
-      '/api/v1/archive/granicus/pdf/../../package.json',
-      '/api/v1/archive/granicus/pdf/%2e%2e%2f%2e%2e%2fpackage.json',
-      '/api/v1/archive/granicus/pdf/pdfs',
-      '/api/v1/archive/granicus/pdf/%E0%A4%A',
-      '/api/v1/archive/granicus/file/../../package.json'
+      '/api/v1/archive/vault/pdf/../../package.json',
+      '/api/v1/archive/vault/pdf/%2e%2e%2f%2e%2e%2fpackage.json',
+      '/api/v1/archive/vault/pdf/pdfs',
+      '/api/v1/archive/vault/pdf/%E0%A4%A',
+      '/api/v1/archive/vault/file/../../package.json'
     ];
     for (const p of attacks) {
       const r = await fetch(`${baseUrl}${p}`);

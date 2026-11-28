@@ -47,7 +47,7 @@ Ready-to-use manifests are included in [`fly.toml`](https://github.com/exultia-t
 
 Setting `DEMO_MODE=1` (or running `npm run start:demo`) enables a hardened evaluation sandbox suitable for public stakeholder/council demos:
 
-- **Ephemeral Hourly-Resetting Database:** Clones the read-only golden database (`OPENGOVWEB_GOLDEN_DB`) to an isolated runtime file (`OPENGOVWEB_DB`) and resets cleanly every `DEMO_RESET_MINUTES` (default `60`).
+- **Ephemeral Hourly-Resetting Database:** Clones the read-only golden database (`CIVICPULSE_GOLDEN_DB`) to an isolated runtime file (`CIVICPULSE_DB`) and resets cleanly every `DEMO_RESET_MINUTES` (default `60`).
 - **Search Engine Blocking:** Serves `robots.txt` (`Disallow: /`) and `X-Robots-Tag: noindex, nofollow, noarchive`.
 - **Hardened HTTP & Filesystem Boundaries:**
   - Strict CSP (`script-src 'self'`), `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Permissions-Policy`, and automatic `Secure` cookies behind HTTPS proxies (`X-Forwarded-Proto`).

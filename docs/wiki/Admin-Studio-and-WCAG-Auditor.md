@@ -16,7 +16,7 @@ The Staff Admin Studio (`/admin`) provides a clean workspace protected by **PBKD
 | Role | Capabilities |
 | :--- | :--- |
 | `admin` | Full access: users, global site settings, org presets, publishing, deletions, exports |
-| `editor` | Publish/rollback CMS pages, alerts, news, menus, form builder, govDelivery & CRM broadcasts |
+| `editor` | Publish/rollback CMS pages, alerts, news, menus, form builder, community alert & CRM broadcasts |
 | `clerk` | Schedule meetings, manage agenda items, record roll-call votes, publish minutes, manage FOIA queue |
 | `department_lead` | Draft CMS pages (routed to `in_review`), manage 311 tickets, bids, jobs, facilities, classes, CRM dossiers |
 | `viewer` | Read-only staff audit & reporting access |

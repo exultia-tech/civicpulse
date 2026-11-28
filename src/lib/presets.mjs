@@ -38,7 +38,7 @@ export const ORG_PRESETS = {
       calendar: 'Community Calendar',
       directory: 'Mayor, Council & Staff',
       resources: 'Resources & Open Data',
-      subscribe: 'Community Alerts / Looped In',
+      subscribe: 'Community Alerts & Notices',
       subscribeSub: 'Email & SMS community alerts',
       pages: 'Department Guides'
     }

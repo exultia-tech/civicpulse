@@ -143,7 +143,7 @@ export function buildOpenApiSpec(baseUrl) {
     info: {
       title: 'CivicPulse Civic Platform API',
       version: '1.0.0',
-      description: 'Open-source, zero-vendor-lock-in REST API replacing GovWeb & Granicus (govAccess, govMeetings, govDelivery, govService). Public read and citizen submission endpoints require no API key; administrative endpoints use session cookies + CSRF tokens.',
+      description: 'Open-source, zero-vendor-lock-in REST API for civic CMS, legislative meetings, community alerts, 311 requests, FOIA, and resident CRM. Public read and submission endpoints require no API key; staff endpoints use session cookies + CSRF tokens.',
       license: { name: 'MIT', url: 'https://opensource.org/licenses/MIT' }
     },
     servers: [{ url: baseUrl }],
@@ -151,11 +151,11 @@ export function buildOpenApiSpec(baseUrl) {
       '/api/v1/health': { get: { summary: 'Health & database status check' } },
       '/api/v1/bootstrap': { get: { summary: 'Public site settings, menus, active alerts, stats, and topics' } },
       '/api/v1/search': { get: { summary: 'Unified full-site civic search (?q=)' } },
-      '/api/v1/pages': { get: { summary: 'List CMS pages (govAccess)' }, post: { summary: 'Create CMS page with WCAG audit (staff)' } },
+      '/api/v1/pages': { get: { summary: 'List published CMS pages' }, post: { summary: 'Create CMS page with WCAG audit (staff)' } },
       '/api/v1/pages/{slug}': { get: { summary: 'Retrieve published CMS page by slug' } },
-      '/api/v1/alerts': { get: { summary: 'List emergency and public alerts' }, post: { summary: 'Publish alert & optionally notify Looped In subscribers' } },
+      '/api/v1/alerts': { get: { summary: 'List emergency and public alerts' }, post: { summary: 'Publish alert & optionally notify alert subscribers' } },
       '/api/v1/news': { get: { summary: 'List municipal news releases' }, post: { summary: 'Create news release (staff)' } },
-      '/api/v1/meetings': { get: { summary: 'List public legislative meetings (govMeetings)' }, post: { summary: 'Schedule public meeting (clerk/admin)' } },
+      '/api/v1/meetings': { get: { summary: 'List public legislative meetings' }, post: { summary: 'Schedule public meeting (clerk/admin)' } },
       '/api/v1/meetings/{id}': { get: { summary: 'Get full meeting packet, agenda items, roll-call votes, and public comments' } },
       '/api/v1/meetings/{id}/comments': { post: { summary: 'Submit citizen public comment on an agenda item' } },
       '/api/v1/calendar': { get: { summary: 'List civic calendar events' } },
@@ -166,11 +166,11 @@ export function buildOpenApiSpec(baseUrl) {
       '/api/v1/facilities': { get: { summary: 'List public parks & municipal facilities' } },
       '/api/v1/staff': { get: { summary: 'List staff & elected officials directory' } },
       '/api/v1/resources': { get: { summary: 'List public resources & documents' } },
-      '/api/v1/forms': { get: { summary: 'List active online civic forms (OpenForms)' } },
+      '/api/v1/forms': { get: { summary: 'List active online civic forms' } },
       '/api/v1/forms/{slug}/submit': { post: { summary: 'Submit a dynamic online civic form' } },
-      '/api/v1/service-requests': { get: { summary: 'Track 311 citizen service requests (?ticket=)' }, post: { summary: 'Submit new 311 service request (govService)' } },
+      '/api/v1/service-requests': { get: { summary: 'Track 311 citizen service requests (?ticket=)' }, post: { summary: 'Submit new 311 service request' } },
       '/api/v1/foia': { get: { summary: 'View public records releases or track request (?tracking=)' }, post: { summary: 'Submit FOIA / Public Records request' } },
-      '/api/v1/subscriptions': { post: { summary: 'Subscribe to govDelivery / Looped In email & SMS alerts' } },
+      '/api/v1/subscriptions': { post: { summary: 'Subscribe to email & SMS community alerts' } },
       '/api/v1/accessibility/audit-site': { post: { summary: 'Run automated WCAG 2.2 AA & Section 508 site-wide audit (staff)' } },
       '/api/v1/export/json': { get: { summary: 'Zero-lock-in complete open-data JSON archive export' } },
       '/api/v1/export/csv/{module}': { get: { summary: 'Download CSV dataset for any civic module' } },
@@ -487,7 +487,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { settings: getSettingsMap(db) });
     }
 
-    // ==================== MENUS (GovWeb Menus) ====================
+    // ==================== NAVIGATION MENUS ====================
     if (method === 'GET' && pathname === '/api/v1/menus') {
       const items = db.prepare('SELECT * FROM menu_items ORDER BY location ASC, sort_order ASC, id ASC').all();
       return sendJson(res, 200, { items });
@@ -515,7 +515,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { ok: true });
     }
 
-    // ==================== CMS PAGES & WORKFLOW (govAccess / OpenCities) ====================
+    // ==================== CMS PAGES & EDITORIAL WORKFLOW ====================
     if (method === 'GET' && pathname === '/api/v1/pages') {
       const session = getSessionFromRequest(req, db);
       const showAll = session && urlObj.searchParams.get('all') === '1';
@@ -648,7 +648,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, report);
     }
 
-    // ==================== ALERTS (GovWeb Alerts) ====================
+    // ==================== EMERGENCY & PUBLIC ALERTS ====================
     if (method === 'GET' && pathname === '/api/v1/alerts') {
       const session = getSessionFromRequest(req, db);
       const rows = (session && urlObj.searchParams.get('all') === '1')
@@ -740,7 +740,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { ok: true });
     }
 
-    // ==================== MEETINGS, AGENDAS & PUBLIC COMMENTS (govMeetings / Granicus Archive) ====================
+    // ==================== MEETINGS, AGENDAS & PUBLIC COMMENTS ====================
     if (method === 'GET' && pathname === '/api/v1/meetings') {
       const yearParam = urlObj.searchParams.get('year');
       const bodyParam = (urlObj.searchParams.get('body') || '').trim();
@@ -1110,7 +1110,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { ok: true });
     }
 
-    // ==================== DYNAMIC FORMS (GovWeb Forms / OpenForms) ====================
+    // ==================== DYNAMIC ONLINE FORMS ====================
     if (method === 'GET' && pathname === '/api/v1/forms') {
       const forms = db.prepare(`
         SELECT f.*, (SELECT COUNT(*) FROM form_submissions s WHERE s.form_id = f.id) AS submission_count
@@ -1165,7 +1165,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { ok: true, status });
     }
 
-    // ==================== 311 CITIZEN SERVICE REQUESTS (govService) ====================
+    // ==================== 311 CITIZEN SERVICE REQUESTS ====================
     if (method === 'GET' && pathname === '/api/v1/service-requests') {
       const session = getSessionFromRequest(req, db);
       const ticket = (urlObj.searchParams.get('ticket') || '').trim().toUpperCase();
@@ -1266,7 +1266,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return sendJson(res, 200, { ok: true, status });
     }
 
-    // ==================== govDelivery / "Looped In" COMMUNICATIONS ====================
+    // ==================== COMMUNITY ALERT COMMUNICATIONS ====================
     if (method === 'GET' && pathname === '/api/v1/subscriptions/topics') {
       const topics = db.prepare('SELECT * FROM subscription_topics ORDER BY id ASC').all();
       return sendJson(res, 200, { topics });
@@ -1392,7 +1392,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
 
     // ==================== OPTIONAL STANDALONE LEGISLATIVE ARCHIVE VAULT ====================
     const archiveVaultDir = process.env.CIVICPULSE_ARCHIVE_DIR || path.join(ROOT_DIR, 'data', 'archive-vault');
-    if (method === 'GET' && pathname === '/api/v1/archive/granicus') {
+    if (method === 'GET' && pathname === '/api/v1/archive/vault') {
       const summaryPath = path.join(archiveVaultDir, 'archive-summary.json');
       if (!fs.existsSync(summaryPath)) {
         return sendJson(res, 200, { available: false, message: 'No external legislative archive vault configured.' });
@@ -1403,19 +1403,19 @@ export async function handleApiOrFeed(req, res, urlObj) {
         vaultPath: isDemoMode() ? '(isolated read-only archive vault)' : archiveVaultDir,
         summary,
         downloads: [
-          { label: 'All Archived Meetings (CSV)', url: '/api/v1/archive/granicus/file/meetings-all.csv' },
-          { label: 'All Archived Meetings (JSON)', url: '/api/v1/archive/granicus/file/meetings-all.json' },
-          { label: 'All Agenda Items (CSV)', url: '/api/v1/archive/granicus/file/agenda-items-all.csv' },
-          { label: 'All Agenda Items (JSON)', url: '/api/v1/archive/granicus/file/agenda-items-all.json' },
-          { label: 'Full Legislative Dossiers & Staff Reports (JSON)', url: '/api/v1/archive/granicus/file/legislative-files.json' },
-          { label: 'All Document Links Manifest (CSV)', url: '/api/v1/archive/granicus/file/documents-manifest.csv' },
-          { label: 'All Document Links Manifest (JSON)', url: '/api/v1/archive/granicus/file/documents-manifest.json' },
-          { label: 'Governing Boards & Commissions (JSON)', url: '/api/v1/archive/granicus/file/boards.json' }
+          { label: 'All Archived Meetings (CSV)', url: '/api/v1/archive/vault/file/meetings-all.csv' },
+          { label: 'All Archived Meetings (JSON)', url: '/api/v1/archive/vault/file/meetings-all.json' },
+          { label: 'All Agenda Items (CSV)', url: '/api/v1/archive/vault/file/agenda-items-all.csv' },
+          { label: 'All Agenda Items (JSON)', url: '/api/v1/archive/vault/file/agenda-items-all.json' },
+          { label: 'Full Legislative Dossiers & Staff Reports (JSON)', url: '/api/v1/archive/vault/file/legislative-files.json' },
+          { label: 'All Document Links Manifest (CSV)', url: '/api/v1/archive/vault/file/documents-manifest.csv' },
+          { label: 'All Document Links Manifest (JSON)', url: '/api/v1/archive/vault/file/documents-manifest.json' },
+          { label: 'Governing Boards & Commissions (JSON)', url: '/api/v1/archive/vault/file/boards.json' }
         ]
       });
     }
 
-    const archFileMatch = pathname.match(/^\/api\/v1\/archive\/granicus\/file\/([a-z0-9._-]+)$/);
+    const archFileMatch = pathname.match(/^\/api\/v1\/archive\/vault\/file\/([a-z0-9._-]+)$/);
     if (method === 'GET' && archFileMatch) {
       const allowed = new Set([
         'archive-summary.json', 'boards.json', 'meetings-all.json', 'meetings-all.csv',
@@ -1434,7 +1434,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       return stream.pipe(res);
     }
 
-    const archPdfMatch = pathname.match(/^\/api\/v1\/archive\/granicus\/pdf\/(.+)$/);
+    const archPdfMatch = pathname.match(/^\/api\/v1\/archive\/vault\/pdf\/(.+)$/);
     if (method === 'GET' && archPdfMatch) {
       let rel;
       try {
@@ -1475,7 +1475,7 @@ export async function handleApiOrFeed(req, res, urlObj) {
       const project = settings.gcp_project || 'civic-falls-gov-prod';
       const region = settings.gcp_region || 'us-central1';
       const legacyAnnual = Number(settings.legacy_cms_cost_annual || 58000);
-      const cloudAnnual = Number(settings.opengovweb_cloud_cost_annual || 420);
+      const cloudAnnual = Number(settings.civicpulse_cloud_cost_annual || 420);
       return sendJson(res, 200, {
         project,
         region,

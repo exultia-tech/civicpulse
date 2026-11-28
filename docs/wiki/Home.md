@@ -1,6 +1,6 @@
 # Welcome to the CivicPulse Wiki
 
-**CivicPulse** is an open-source (MIT) civic CMS, document management system, legislative archive, and unified resident/member CRM built to replace expensive proprietary government SaaS platforms (**GovWeb**, **Granicus** `govAccess`/`govMeetings`/`govDelivery`/`govService`/`GovQA`, and **CivicRec/ActiveNet**) with zero vendor lock-in.
+**CivicPulse** is an open-source (MIT) civic CMS, document management system, legislative archive, and unified resident/member CRM built to replace expensive proprietary municipal SaaS suites with zero vendor lock-in.
 
 ![CivicPulse Citizen Portal Homepage](https://raw.githubusercontent.com/exultia-tech/civicpulse/main/docs/screenshots/01-citizen-portal-city.png)
 

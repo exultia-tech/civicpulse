@@ -146,7 +146,7 @@ export function createCrmController({ state, api, openModal, closeModal, statusB
       <div class="section-header">
         <div>
           <h1 id="main-heading" tabindex="-1">${escapeText(preset.labels.programs)}</h1>
-          <p>Unified open-source registration replacing CivicRec, ActiveNet &amp; Eventbrite. Automatic ${escapeText(preset.residentBadge)} vs. ${escapeText(preset.nonResidentBadge)} pricing, household dependent enrollment, waivers, and auto-waitlist.</p>
+          <p>Unified open-source class, camp, and event registration. Automatic ${escapeText(preset.residentBadge)} vs. ${escapeText(preset.nonResidentBadge)} pricing, household dependent enrollment, waivers, and auto-waitlist.</p>
         </div>
         <div>
           ${state.member

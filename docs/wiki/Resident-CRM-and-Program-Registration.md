@@ -1,6 +1,6 @@
 # Resident CRM & Program Registration
 
-Instead of forcing residents or members to juggle separate accounts across recreation software (CivicRec/ActiveNet), 311 apps (SeeClickFix), form tools, and newsletter lists, CivicPulse provides a **single unified Household & Member CRM** shared across every civic module.
+Instead of forcing residents or members to juggle separate accounts across disconnected recreation registration, 311 work-order, online form, and newsletter portals, CivicPulse provides a **single unified Household & Member CRM** shared across every civic module.
 
 ---
 

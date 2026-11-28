@@ -147,7 +147,7 @@ export function createAdminCrmViews({ api, badge, openModal, closeModal, heading
   }
 
   async function renderProgramsAdminTab() {
-    headingEl.textContent = 'Classes, Programs, Rosters & Facility Bookings (CivicRec Replacement)';
+    headingEl.textContent = 'Classes, Programs, Rosters & Facility Bookings';
     document.title = 'Programs & Bookings | CivicPulse Studio';
 
     const [{ programs }, { bookings }] = await Promise.all([

@@ -15,8 +15,8 @@ export function isDemoMode() {
 }
 
 export function getDemoConfig() {
-  const goldenDb = process.env.OPENGOVWEB_GOLDEN_DB || path.join(ROOT_DIR, 'data', 'opengovweb.sqlite');
-  const runtimeDb = process.env.OPENGOVWEB_DB || path.join(ROOT_DIR, 'data', 'demo-runtime.sqlite');
+  const goldenDb = process.env.CIVICPULSE_GOLDEN_DB || path.join(ROOT_DIR, 'data', 'civicpulse.sqlite');
+  const runtimeDb = process.env.CIVICPULSE_DB || path.join(ROOT_DIR, 'data', 'demo-runtime.sqlite');
   const resetMinutes = Math.max(5, Number(process.env.DEMO_RESET_MINUTES || 60));
   return {
     enabled: isDemoMode(),

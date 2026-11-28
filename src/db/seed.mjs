@@ -37,7 +37,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
     ['gcp_region', 'us-central1'],
     ['sharepoint_site_url', 'https://civicfalls.sharepoint.com/sites/PublicPortal'],
     ['legacy_cms_cost_annual', '58000'],
-    ['opengovweb_cloud_cost_annual', '420']
+    ['civicpulse_cloud_cost_annual', '420']
   ];
   const insertSetting = db.prepare('INSERT OR REPLACE INTO site_settings (key, value) VALUES (?, ?)');
   for (const [k, v] of settings) insertSetting.run(k, v);
@@ -52,7 +52,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   const editorId = insertUser.run('editor', 'comms@civicfalls.gov', 'Priya Patel', 'editor', 'Communications', hashPassword('WebEditor2026!')).lastInsertRowid;
   insertUser.run('publicworks', 'pw@civicfalls.gov', 'David Ortiz', 'department_lead', 'Public Works', hashPassword('DeptLead2026!'));
 
-  // 3. Navigation Menu Items (GovWeb Menus)
+  // 3. Navigation Menu Items
   const insertMenu = db.prepare('INSERT INTO menu_items (location, parent_id, label, url, sort_order, visible) VALUES (?, ?, ?, ?, ?, 1)');
   insertMenu.run('primary', null, 'Home', '#home', 1);
   const govParent = insertMenu.run('primary', null, 'Government', '#meetings', 2).lastInsertRowid;
@@ -73,7 +73,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
 
   insertMenu.run('primary', null, 'News', '#news', 5);
   insertMenu.run('primary', null, 'Calendar', '#calendar', 6);
-  insertMenu.run('primary', null, 'Looped In Alerts', '#subscribe', 7);
+  insertMenu.run('primary', null, 'Community Alerts', '#subscribe', 7);
 
   // Footer links
   insertMenu.run('footer', null, 'Accessibility & Section 508 Statement', '#page/accessibility-compliance', 1);
@@ -82,7 +82,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertMenu.run('footer', null, 'iCalendar Subscription (.ics)', '/feeds/calendar.ics', 4);
   insertMenu.run('footer', null, 'Admin CMS Studio', '/admin', 5);
 
-  // 4. CMS Pages (govAccess / OpenCities)
+  // 4. CMS Pages
   const pagesData = [
     {
       slug: 'about-civic-falls',
@@ -220,7 +220,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
     insertRev.run(pid, p.title, p.summary, p.content_html.trim(), p.status, 'Priya Patel');
   }
 
-  // 5. Alerts (GovWeb Alerts)
+  // 5. Emergency & Public Alerts
   const insertAlert = db.prepare(`
     INSERT INTO alerts (title, message, severity, link_label, link_url, active, expires_at, created_by)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -237,7 +237,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   );
   insertAlert.run(
     'Emergency Water Main Boil Advisory (Standby Template)',
-    'Use this pre-approved alert template to immediately notify residents and trigger Looped In SMS/Email broadcasts during an emergency water outage.',
+    'Use this pre-approved alert template to immediately notify residents and trigger SMS/Email alert broadcasts during an emergency water outage.',
     'emergency',
     'Water Safety Instructions',
     '#page/water-and-utilities',
@@ -246,7 +246,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
     'David Ortiz'
   );
 
-  // 6. News Releases (GovWeb News Releases)
+  // 6. News Releases
   const insertNews = db.prepare(`
     INSERT INTO news_releases (slug, title, category, summary, body_html, author_name, status, published_at)
     VALUES (?, ?, ?, ?, ?, ?, 'published', ?)
@@ -279,7 +279,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
     '2026-11-12T10:00:00Z'
   );
 
-  // 7. Public Meetings, Agenda Items & Public Comments (govMeetings / Legistar)
+  // 7. Public Meetings, Agenda Items & Public Comments
   const insertMeeting = db.prepare(`
     INSERT INTO meetings (body_name, title, meeting_date, start_time, location, video_url, packet_summary, minutes_html, status)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -342,7 +342,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertComment.run(m1, a2, 'Jordan Alvarez', 'jordan.a@example.com', 'Support', 'Strongly support expanding library Sunday hours and funding the ADA curb ramp backlog in FY2027.');
   insertComment.run(m1, a1, 'Patricia Nguyen', 'pnguyen@example.com', 'Support', 'Thank you for publishing HTML agendas instead of unreadable scanned PDFs!');
 
-  // 8. Calendar Events (GovWeb Calendar)
+  // 8. Calendar Events
   const insertEvent = db.prepare(`
     INSERT INTO calendar_events (title, category, event_date, start_time, end_time, location, description, contact_email, all_day)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -352,7 +352,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertEvent.run('Electronics & Hazardous Waste Recycling Drop-Off', 'Public Works', '2026-12-12', '08:00', '14:00', 'Public Works Yard, 900 Industrial Way', 'Free drop-off for Civic Falls residents with proof of address.', 'pw@civicfalls.gov', 0);
   insertEvent.run('Open-Data & Civic Tech Community Workshop', 'Community', '2026-12-16', '17:30', '19:00', 'Central Public Library, Community Room B', 'Learn how to query the City REST API, GIS datasets, and budget CSV files.', 'it@civicfalls.gov', 0);
 
-  // 9. Bids & RFPs (GovWeb Bids)
+  // 9. Procurement Bids & RFPs
   const insertBid = db.prepare(`
     INSERT INTO bids (bid_number, title, department, category, estimated_value, description, open_date, close_date, status, awarded_vendor)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -361,7 +361,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertBid.run('RFP-2026-019', 'Cloud GIS & Parcel Mapping Modernization Services', 'Information Technology', 'Technology', '$145,000', 'Migration of legacy desktop GIS layers to open-standard GeoJSON/PostGIS cloud pipelines with public map tiles.', '2026-11-20', '2027-01-10', 'open', '');
   insertBid.run('RFP-2026-008', 'Citywide Dark-Sky LED Streetlight Conversion', 'Public Works', 'Energy & Facilities', '$412,000', 'Supply and installation of 1,850 networked high-efficiency LED cobra-head street fixtures.', '2026-09-01', '2026-10-15', 'awarded', 'Midwest Civic Lighting LLC');
 
-  // 10. Municipal Jobs (GovWeb Jobs)
+  // 10. Municipal Jobs
   const insertJob = db.prepare(`
     INSERT INTO jobs (job_code, title, department, employment_type, salary_range, location, description, requirements, close_date, status)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -371,7 +371,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertJob.run('JOB-2026-045', 'Water Treatment Plant Operator II', 'Public Works', 'Full-Time', '$64,000 – $79,000 / yr', 'Riverbend Water Facility', 'Operate and monitor municipal drinking water filtration, SCADA telemetry, and EPA water quality compliance sampling.', 'State Class II Water Operator Certification or ability to obtain within 12 months.', '2026-12-20', 'open');
   insertJob.run('JOB-2026-047', 'Youth Services Librarian', 'Public Library', 'Part-Time (28 hrs/wk)', '$28.50 – $34.00 / hr', 'Central Public Library', 'Lead STEM makerspace workshops, early literacy storytimes, and accessible teen media collections.', 'MLS/MLIS preferred; passion for community programming.', '2026-12-18', 'open');
 
-  // 11. Facilities & Parks (GovWeb Facilities)
+  // 11. Facilities & Parks
   const insertFacility = db.prepare(`
     INSERT INTO facilities (name, facility_type, address, hours, phone, amenities, ada_features, reservable, description)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -381,7 +381,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertFacility.run('Central Public Library', 'Library', '220 Oak Avenue, Civic Falls, ST 54321', 'Mon–Sat 9:00 AM – 8:00 PM, Sun 1:00 PM – 5:00 PM', '(555) 234-5680', 'Study Rooms, 3D Printing Lab, Public Computers, Digital Archive, Community Room B', 'Automatic doors, height-adjustable accessible workstations, screen-reader software (NVDA), large-print collection', 1, 'Modern civic library offering free study rooms, meeting space reservations, and open civic tech workshops.');
   insertFacility.run('Civic Community Recreation Center', 'Recreation Center', '710 Maple Boulevard, Civic Falls, ST 54321', 'Daily 5:30 AM – 9:30 PM', '(555) 234-5675', 'Indoor Lap Pool, Gymnasium, Fitness Studio, Senior Lounge, Multipurpose Banquet Hall', 'Zero-entry pool ramp, hydraulic pool lift, accessible family locker rooms', 1, 'Year-round wellness, aquatics, youth athletics, and community event center.');
 
-  // 12. Staff & Elected Officials Directory (GovWeb Staff Directory)
+  // 12. Staff & Elected Officials Directory
   const insertStaff = db.prepare(`
     INSERT INTO staff_directory (full_name, title, department, email, phone, office_location, is_elected, bio, sort_order)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -394,7 +394,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertStaff.run('Hannah Brooks', 'Finance Director', 'Finance', 'hbrooks@civicfalls.gov', '(555) 234-5630', 'City Hall Suite 200', 0, 'Manages municipal budget, procurement bids/RFPs, treasury, and annual comprehensive financial reports.', 6);
   insertStaff.run('Marcus Reid', 'Parks & Recreation Director', 'Parks & Recreation', 'mreid@civicfalls.gov', '(555) 234-5670', 'Recreation Center', 0, 'Directs 19 public parks, greenway trails, aquatics, and community recreation programming.', 7);
 
-  // 13. Resource Directory & Document Center (GovWeb Resource Directory)
+  // 13. Resource Directory & Document Center
   const insertRes = db.prepare(`
     INSERT INTO resources (title, category, department, resource_type, description, url_or_path, html_accessible_summary, tags)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
@@ -405,7 +405,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertRes.run('ADA Self-Evaluation & Digital Accessibility Plan', 'Accessibility & Civil Rights', 'Information Technology', 'Policy Document', 'Citywide Title II ADA infrastructure transition schedule and WCAG 2.2 AA web audit standard.', '#page/accessibility-compliance', 'Covers curb ramps, municipal facilities, and automated WCAG compliance testing.', 'ada,wcag,section-508');
   insertRes.run('CivicPulse API & SharePoint/GCP Integration Guide', 'Open Data & IT', 'Information Technology', 'Developer Docs', 'Live OpenAPI 3.1 schema for civic integrations, RSS feeds, iCal feeds, and zero-lock-in cloud exports.', '/api/v1/openapi.json', 'Public read endpoints require no API key; full JSON/CSV/Static HTML export available.', 'api,openapi,gcp,sharepoint');
 
-  // 14. Dynamic Forms (GovWeb Forms / OpenForms)
+  // 14. Dynamic Online Forms
   const insertForm = db.prepare(`
     INSERT INTO forms (slug, title, department, description, fields_json, active)
     VALUES (?, ?, ?, ?, ?, 1)
@@ -454,7 +454,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
     VALUES (?, 'FRM-2026-0001', 'Amina Hassan', 'amina.h@example.com', ?, 'in_review')
   `).run(f1, JSON.stringify({ facility: 'Riverfront Park Pavilion', event_date: '2026-12-19', attendees: '60', event_purpose: 'Neighborhood Winter Solstice Potluck' }));
 
-  // 15. 311 Service Requests (govService)
+  // 15. 311 Service Requests
   const insertSR = db.prepare(`
     INSERT INTO service_requests (ticket_code, category, title, description, location_address, department, priority, status, reporter_name, reporter_email, staff_notes)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -473,7 +473,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
   insertFoia.run('FOIA-2026-0002', 'Midwest Infrastructure Alliance', 'analyst@mia-research.org', 'Public Works', 'Oak Street Water Main Break Logs (2024–2026)', 'GIS locations and repair dates for water main breaks along Oak Street corridor.', '2026-12-03', 'gathering', 'Public Works GIS analyst exporting CSV log for Clerk review.', 0);
   insertFoia.run('FOIA-2026-0003', 'Samira Haddad', 'shaddad@example.com', 'City Clerk', 'Planning Commission Attendance Roster 2026', 'Summary of meeting attendance and roll-call votes for 2026 hearings.', '2026-12-04', 'received', '', 0);
 
-  // 17. govDelivery / GovWeb "Looped In" Topics, Subscribers & Broadcasts
+  // 17. Community Alert Topics, Subscribers & Broadcasts
   const insertTopic = db.prepare('INSERT INTO subscription_topics (slug, name, category, description) VALUES (?, ?, ?, ?)');
   insertTopic.run('emergency-alerts', 'Emergency & Weather Alerts', 'Public Safety', 'Immediate SMS and email notifications for snow routes, water advisories, and emergencies.');
   insertTopic.run('council-agendas', 'City Council Agendas & Minutes', 'Governance', 'Published agendas, legislative packets, and approved meeting minutes.');
@@ -499,7 +499,7 @@ export function seedDatabase(db = getDb(), { force = false } = {}) {
 
   // 18. Initial Audit Log entries
   const insertAudit = db.prepare('INSERT INTO audit_log (actor, role, action, entity_type, entity_id, details) VALUES (?, ?, ?, ?, ?, ?)');
-  insertAudit.run('Elena Vance', 'admin', 'SYSTEM_SEED', 'platform', 'v1.0.0', 'Initialized CivicPulse municipal portal with full GovWeb + Granicus feature parity.');
+  insertAudit.run('Elena Vance', 'admin', 'SYSTEM_SEED', 'platform', 'v1.0.0', 'Initialized CivicPulse open-source civic portal with sample municipal dataset.');
   insertAudit.run('Priya Patel', 'editor', 'SUBMIT_REVIEW', 'page', 'downtown-streetscape-draft', 'Submitted Downtown Streetscape Phase II page for editorial & WCAG review.');
   insertAudit.run('Marcus Holloway', 'clerk', 'FULFILL_FOIA', 'foia_request', 'FOIA-2026-0001', 'Published legacy proprietary CMS contract archive to public records.');
 

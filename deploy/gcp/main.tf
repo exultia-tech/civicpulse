@@ -1,5 +1,5 @@
 # CivicPulse - Google Cloud Platform Terraform Deployment
-# Replaces $25k-$75k/yr proprietary GovWeb / Granicus contracts with ~$15-$45/mo GCP serverless infrastructure.
+# Replaces $25k-$75k/yr proprietary municipal CMS contracts with ~$15-$45/mo GCP serverless infrastructure.
 
 terraform {
   required_version = ">= 1.5.0"
@@ -61,7 +61,7 @@ resource "google_pubsub_topic" "civic_notifications" {
   name = "${var.service_name}-notifications"
 }
 
-resource "google_cloud_run_v2_service" "opengovweb" {
+resource "google_cloud_run_v2_service" "civicpulse" {
   name     = var.service_name
   location = var.region
 
@@ -94,14 +94,14 @@ resource "google_cloud_run_v2_service" "opengovweb" {
 }
 
 resource "google_cloud_run_v2_service_iam_member" "public_access" {
-  location = google_cloud_run_v2_service.opengovweb.location
-  name     = google_cloud_run_v2_service.opengovweb.name
+  location = google_cloud_run_v2_service.civicpulse.location
+  name     = google_cloud_run_v2_service.civicpulse.name
   role     = "roles/run.invoker"
   member   = "allUsers"
 }
 
 output "service_url" {
-  value = google_cloud_run_v2_service.opengovweb.uri
+  value = google_cloud_run_v2_service.civicpulse.uri
 }
 
 output "assets_bucket" {

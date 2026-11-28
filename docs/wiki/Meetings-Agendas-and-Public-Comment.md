@@ -1,6 +1,6 @@
 # Meetings, Agendas & Public Comment
 
-CivicPulse replaces proprietary meeting portals (such as Granicus `govMeetings` / IQM2 / Legistar) with fast, mobile-friendly, search-engine-indexable HTML agendas, staff reports, roll-call votes, and online public testimony.
+CivicPulse replaces legacy proprietary meeting portals with fast, mobile-friendly, search-engine-indexable HTML agendas, staff reports, roll-call votes, and online public testimony.
 
 ![Public Meetings, Agendas, Staff Reports & Votes](https://raw.githubusercontent.com/exultia-tech/civicpulse/main/docs/screenshots/04-meetings-agendas.png)
 

@@ -1,6 +1,6 @@
 /**
  * Seeds Resident / Member CRM Accounts, Household Members, Classes/Programs/Events,
- * Sample Registrations, and Facility Bookings without disturbing existing CMS or Granicus archive data.
+ * Sample Registrations, and Facility Bookings without disturbing existing CMS or archive data.
  */
 
 import { getDb, closeDb } from './schema.mjs';
@@ -70,7 +70,7 @@ export function seedCrmAndPrograms(db = getDb(), { force = false } = {}) {
     }
   }
 
-  // 3. Seed Programs, Classes, Tours & Community Events (CivicRec / ActiveNet / Eventbrite replacement)
+  // 3. Seed Programs, Classes, Tours & Community Events
   const programs = [
     {
       code: 'ART-2026-101',
