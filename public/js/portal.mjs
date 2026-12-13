@@ -1694,7 +1694,7 @@ document.getElementById('btn-council-brief')?.addEventListener('click', () => {
   const st = state.bootstrap?.stats || {};
   openModal('Executive Brief: Why Open Source Beats Legacy Municipal SaaS', `
     <div class="notice-box success" style="margin-top:0;">
-      <strong>Bottom Line:</strong> CivicPulse consolidates <strong>CMS publishing, public meetings, class &amp; facility registration, 311 tickets, FOIA records, online forms, and community alerts</strong> into a single MIT-licensed platform running on standard cloud or existing Microsoft 365 / SharePoint infrastructure — <strong>$0/year in software licensing</strong> and <strong>zero vendor lock-in</strong>.
+      <strong>Bottom Line:</strong> CivicPulse consolidates <strong>CMS publishing, public meetings, class &amp; facility registration, 311 tickets, FOIA records, online forms, and community alerts</strong> into a single GNU GPLv3-licensed platform running on standard cloud or existing Microsoft 365 / SharePoint infrastructure — <strong>$0/year in software licensing</strong> and <strong>zero vendor lock-in</strong>.
     </div>
     <h2 style="font-size:1.05rem;color:var(--navy-900);margin:1rem 0 0.5rem;">What Is Included in This Live Sandbox</h2>
     <ul style="margin:0 0 1rem;padding-inline-start:1.25rem;display:grid;gap:0.35rem;">

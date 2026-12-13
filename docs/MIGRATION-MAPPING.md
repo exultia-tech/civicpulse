@@ -2,7 +2,7 @@
 
 This reference guide maps common proprietary municipal web, agenda, communication, 311, records, accessibility, and recreation SaaS modules to their built-in **CivicPulse** equivalents, REST API endpoints, and SQLite database tables.
 
-> *Note: CivicPulse is an independent MIT-licensed open-source project. Third-party product names below are referenced solely to help municipal IT staff, clerks, and evaluators map legacy features during migrations.*
+> *Note: CivicPulse is an independent GNU GPLv3-licensed (GPL-3.0-or-later) open-source project. Third-party product names below are referenced solely to help municipal IT staff, clerks, and evaluators map legacy features during migrations.*
 
 ---
 

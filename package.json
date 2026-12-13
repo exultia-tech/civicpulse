@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "description": "Open-source civic CMS, document management system, legislative portal, and unified resident/member CRM for local governments, HOAs, and nonprofits. Zero vendor lock-in, WCAG 2.2 AA accessible, cloud & SharePoint ready.",
   "type": "module",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
+  "author": "William Strika / Exultia Technologies, PBC",
   "engines": {
     "node": ">=22.13.0"
   },

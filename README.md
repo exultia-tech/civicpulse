@@ -1,11 +1,11 @@
 # CivicPulse
 
-**An open-source (MIT) CMS, DMS, Resident/Member CRM, and Civic Engagement Platform built to free local governments, HOAs, and nonprofits from expensive, proprietary SaaS lock-in.**
+**An open-source (GNU GPLv3) CMS, DMS, Resident/Member CRM, and Civic Engagement Platform built to free local governments, HOAs, and nonprofits from expensive, proprietary SaaS lock-in.**
 
 Consolidates municipal web publishing, agendas & minutes, resident alerts, 311 service requests, public records (FOIA), dynamic online forms, and class/facility registration into a single lightweight codebase. Runs locally in 1 second on **Node.js 22+** with built-in `node:sqlite`, deploys cleanly to **Google Cloud Run**, Fly.io, Render, or self-hosted VMs/Docker, and plugs straight into **Microsoft 365 / SharePoint Online** or **Google Cloud Storage** so agencies always own their data and storage.
 
 > **Research & Proof-of-Concept Disclaimer**
-> CivicPulse is published strictly as open-source civic-tech research and a reference architecture using fictional placeholder data for the **City of Civic Falls**. It is **not** turnkey production municipal software and carries **no warranty** under the [MIT License](LICENSE). Do not deploy it to handle real municipal records, resident PII, or payments without completing the production hardening checklist below.
+> CivicPulse is published strictly as open-source civic-tech research and a reference architecture using fictional placeholder data for the **City of Civic Falls**. It is **not** turnkey production municipal software and carries **no warranty** under the [GNU General Public License v3.0](LICENSE). Do not deploy it to handle real municipal records, resident PII, or payments without completing the production hardening checklist below.
 
 ![CivicPulse Citizen Portal](docs/screenshots/01-citizen-portal-city.png)
 
@@ -139,4 +139,6 @@ If a municipality or organization forks this reference architecture for real-wor
 
 ## License
 
-MIT License — see [LICENSE](LICENSE).
+Copyright (C) 2026 William Strika / Exultia Technologies, PBC
+
+Licensed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)** — see [LICENSE](LICENSE) and [NOTICE](NOTICE).

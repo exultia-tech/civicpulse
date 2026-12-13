@@ -12,5 +12,5 @@
 **Quick Links**
 - [Repository](https://github.com/exultia-tech/civicpulse)
 - [Legacy SaaS Migration Mapping](https://github.com/exultia-tech/civicpulse/blob/main/docs/MIGRATION-MAPPING.md)
-- [MIT License](https://github.com/exultia-tech/civicpulse/blob/main/LICENSE)
+- [GNU GPLv3 License](https://github.com/exultia-tech/civicpulse/blob/main/LICENSE)
 - [Demo Deployment Guide](https://github.com/exultia-tech/civicpulse/blob/main/deploy/DEMO-DEPLOY.md)

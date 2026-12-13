@@ -144,7 +144,7 @@ export function buildOpenApiSpec(baseUrl) {
       title: 'CivicPulse Civic Platform API',
       version: '1.0.0',
       description: 'Open-source, zero-vendor-lock-in REST API for civic CMS, legislative meetings, community alerts, 311 requests, FOIA, and resident CRM. Public read and submission endpoints require no API key; staff endpoints use session cookies + CSRF tokens.',
-      license: { name: 'MIT', url: 'https://opensource.org/licenses/MIT' }
+      license: { name: 'GPL-3.0-or-later', url: 'https://www.gnu.org/licenses/gpl-3.0.en.html' }
     },
     servers: [{ url: baseUrl }],
     paths: {

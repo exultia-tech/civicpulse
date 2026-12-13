@@ -196,7 +196,7 @@ export function renderCitizenPortalHtml(db) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>Powered by <strong>CivicPulse</strong> (MIT Open Source) — Built to replace proprietary municipal CMS lock-in.</span>
+      <span>Powered by <strong>CivicPulse</strong> (GNU GPLv3 · Copyright (C) 2026 William Strika / Exultia Technologies, PBC) — Built to replace proprietary municipal CMS lock-in.</span>
       <span>WCAG 2.2 Level AA · Section 508 · GCP &amp; SharePoint Portable</span>
     </div>
   </footer>

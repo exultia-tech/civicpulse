@@ -196,7 +196,7 @@ async function renderDashboard() {
           <li><strong>Legacy Proprietary Estimate:</strong> $${savings.legacyProprietaryAnnualUsd.toLocaleString()}/year</li>
           <li><strong>CivicPulse on GCP Cloud Run:</strong> ~$${savings.civicPulseGcpAnnualUsd.toLocaleString()}/year</li>
           <li><strong>SharePoint Sync Target:</strong> <code>${escapeText(boot.settings.sharepoint_site_url || '')}</code></li>
-          <li><strong>License:</strong> MIT Open Source — Agency owns 100% of code, templates, and data.</li>
+          <li><strong>License:</strong> GNU GPLv3 (GPL-3.0-or-later) — Copyright (C) 2026 William Strika / Exultia Technologies, PBC. Agency owns 100% of templates and data.</li>
         </ul>
       </section>
 
