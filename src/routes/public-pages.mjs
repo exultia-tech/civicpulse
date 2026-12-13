@@ -26,7 +26,7 @@ export function renderCitizenPortalHtml(db) {
   <div role="region" aria-label="Unofficial Proof of Concept Demo Notice" style="background:#ffbe2e;color:#111827;padding:0.55rem 1rem;border-block-end:2px solid #92400e;font-size:0.88rem;">
     <div style="max-inline-size:var(--container-max);margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
       <div>
-        <strong>OPEN-SOURCE RESEARCH PROOF-OF-CONCEPT DEMO</strong> — Fictional <strong>City of Civic Falls</strong> placeholder data. Not an official city website. ${demoCfg.autoResetEnabled ? `Isolated sandbox resets every ${demoCfg.resetMinutes} minutes.` : 'Automatic reset timer is disabled.'}
+        <strong>OPEN-SOURCE RESEARCH PROOF-OF-CONCEPT DEMO</strong> — Fictional <strong>City of Civic Falls</strong> placeholder data. Not an official city website. ${demoCfg.autoResetEnabled ? `Isolated sandbox ${demoCfg.resetSummary}.` : 'Automatic reset timer is disabled.'}
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         <button type="button" id="btn-council-brief" style="background:#0b2d52;color:#ffffff;border:0;border-radius:0.35rem;padding:0.35rem 0.75rem;font:inherit;font-weight:700;cursor:pointer;">Council Executive Brief &amp; Cost Comparison</button>

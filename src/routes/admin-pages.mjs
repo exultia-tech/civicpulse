@@ -21,7 +21,7 @@ export function renderAdminConsoleHtml(db) {
   <a href="#admin-heading" class="skip-link visually-hidden">Skip to admin workspace</a>
   ${demo ? `
   <div role="region" aria-label="Isolated Demo Sandbox Notice" style="background:#ffbe2e;color:#111827;padding:0.5rem 1.25rem;border-block-end:2px solid #92400e;font-size:0.86rem;font-weight:600;">
-    OPEN-SOURCE RESEARCH DEMO SANDBOX (CITY OF CIVIC FALLS) — Test any admin workflow safely using fictional placeholder city data. ${demoCfg.autoResetEnabled ? `Sandbox database resets cleanly every ${demoCfg.resetMinutes} minutes.` : 'Automatic reset timer is disabled.'}
+    OPEN-SOURCE RESEARCH DEMO SANDBOX (CITY OF CIVIC FALLS) — Test any admin workflow safely using fictional placeholder city data. ${demoCfg.autoResetEnabled ? `Sandbox database ${demoCfg.resetSummary}.` : 'Automatic reset timer is disabled.'}
   </div>` : ''}
 
   <header class="admin-topbar">

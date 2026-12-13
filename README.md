@@ -79,7 +79,7 @@ Run with an ephemeral resetting database, per-IP rate limiting, `noindex` header
 npm run start:demo
 ```
 
-To disable the periodic reset timer (static placeholder demo mode), set `DEMO_AUTO_RESET=0` and `DEMO_RESET_MINUTES=0`.
+To schedule a nightly reset of the fictional **City of Civic Falls** sample database instead of an hourly interval, set `DEMO_RESET_SCHEDULE=nightly` and `DEMO_RESET_HOUR_UTC=8` (or set `DEMO_AUTO_RESET=0` and `DEMO_RESET_MINUTES=0` to disable automatic resets).
 
 See [deploy/DEMO-DEPLOY.md](deploy/DEMO-DEPLOY.md) for Docker, Google Cloud Run, Fly.io, and Render deployment blueprints.
 

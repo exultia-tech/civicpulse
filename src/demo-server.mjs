@@ -18,10 +18,7 @@ const { getDemoConfig } = await import('./lib/demo-mode.mjs');
 const server = createAppServer();
 server.listen(PORT, HOST, () => {
   const cfg = getDemoConfig();
-  const resetInfo = cfg.autoResetEnabled
-    ? `auto-resets every ${cfg.resetMinutes}m`
-    : 'auto-reset disabled';
   console.log(`[CivicPulse ISOLATED DEMO] Listening at http://${HOST}:${PORT}/`);
-  console.log(`[CivicPulse ISOLATED DEMO] Ephemeral DB: ${process.env.CIVICPULSE_DB} (${resetInfo})`);
+  console.log(`[CivicPulse ISOLATED DEMO] Ephemeral DB: ${process.env.CIVICPULSE_DB} (${cfg.resetSummary})`);
   console.log(`[CivicPulse ISOLATED DEMO] Search indexing blocked (robots.txt + X-Robots-Tag: noindex)`);
 });

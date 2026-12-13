@@ -11,7 +11,7 @@
     "start": "node src/server.mjs",
     "start:demo": "node src/demo-server.mjs",
     "seed": "node src/db/seed.mjs --force",
-    "test": "node --test tests/e2e.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "export:static": "node src/cli-export.mjs",
     "sync:sharepoint": "node deploy/sharepoint/graph-sync.mjs --dry-run"
   },

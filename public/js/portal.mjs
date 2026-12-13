@@ -1710,7 +1710,7 @@ document.getElementById('btn-council-brief')?.addEventListener('click', () => {
       <a class="btn btn-secondary btn-sm brief-nav-link" href="#account">3. View Unified Household CRM</a>
       <a class="btn btn-secondary btn-sm" href="/admin">4. Open Staff CMS &amp; WCAG Auditor</a>
     </div>
-    <p style="font-size:0.84rem;color:var(--text-muted);margin:0;"><em>Note: Sandboxed demo data resets automatically every hour.</em></p>
+    <p style="font-size:0.84rem;color:var(--text-muted);margin:0;"><em>Note: ${escapeText(state.bootstrap?.demo?.disclaimer || 'Sandboxed demo data resets automatically.')}</em></p>
   `, (body) => {
     for (const a of body.querySelectorAll('.brief-nav-link')) {
       a.addEventListener('click', () => modal.close('tour'));
