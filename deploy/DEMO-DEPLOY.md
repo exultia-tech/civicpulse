@@ -2,7 +2,7 @@
 
 CivicPulse includes built-in **Isolated Demo Mode (`DEMO_MODE=1`)** designed specifically for public stakeholder and City Council presentations:
 
-- **Zero Risk to Your Golden DB:** Automatically clones `data/civicpulse.sqlite` into an ephemeral `data/demo-runtime.sqlite` copy and cleanly resets every 60 minutes (`DEMO_RESET_MINUTES`).
+- **Zero Risk to Your Golden DB:** Automatically clones `data/civicpulse.sqlite` into an ephemeral `data/demo-runtime.sqlite` copy and cleanly resets every 60 minutes (`DEMO_RESET_MINUTES`). Set `DEMO_AUTO_RESET=0` and `DEMO_RESET_MINUTES=0` to run as a static placeholder demo without periodic resets.
 - **Clear Unofficial Demo Banner + Council Executive Brief:** Displays a top disclaimer ribbon (clearly stating it is an unofficial open-source proof of concept) with a one-click **"Council Executive Brief & Cost Comparison"** modal.
 - **Blocked from Search Engines:** Sends `X-Robots-Tag: noindex, nofollow, noarchive`, `<meta name="robots" content="noindex, nofollow">`, and `robots.txt` (`Disallow: /`) so Google never indexes the demo.
 - **Abuse & SSRF Hardening:** Per-IP rate limiting (honoring `CF-Connecting-IP` / `X-Forwarded-For`), outbound scraping disabled, and host disk writes disabled.

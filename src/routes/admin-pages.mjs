@@ -1,10 +1,11 @@
 import { escapeHtml } from '../lib/sanitizer.mjs';
-import { isDemoMode } from '../lib/demo-mode.mjs';
+import { getDemoConfig } from '../lib/demo-mode.mjs';
 
 export function renderAdminConsoleHtml(db) {
   const settings = Object.fromEntries(db.prepare('SELECT key, value FROM site_settings').all().map((r) => [r.key, r.value]));
   const siteName = settings.site_name || 'City of Civic Falls';
-  const demo = isDemoMode();
+  const demoCfg = getDemoConfig();
+  const demo = demoCfg.enabled;
 
   return `<!doctype html>
 <html lang="en">
@@ -20,7 +21,7 @@ export function renderAdminConsoleHtml(db) {
   <a href="#admin-heading" class="skip-link visually-hidden">Skip to admin workspace</a>
   ${demo ? `
   <div role="region" aria-label="Isolated Demo Sandbox Notice" style="background:#ffbe2e;color:#111827;padding:0.5rem 1.25rem;border-block-end:2px solid #92400e;font-size:0.86rem;font-weight:600;">
-    UNOFFICIAL ISOLATED DEMO SANDBOX — Test any admin workflow safely (CMS pages, WCAG auditor, CRM, broadcasts). Sandbox database resets cleanly every hour; golden archive is read-only.
+    OPEN-SOURCE RESEARCH DEMO SANDBOX (CITY OF CIVIC FALLS) — Test any admin workflow safely using fictional placeholder city data. ${demoCfg.autoResetEnabled ? `Sandbox database resets cleanly every ${demoCfg.resetMinutes} minutes.` : 'Automatic reset timer is disabled.'}
   </div>` : ''}
 
   <header class="admin-topbar">

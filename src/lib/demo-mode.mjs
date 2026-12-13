@@ -17,13 +17,20 @@ export function isDemoMode() {
 export function getDemoConfig() {
   const goldenDb = process.env.CIVICPULSE_GOLDEN_DB || path.join(ROOT_DIR, 'data', 'civicpulse.sqlite');
   const runtimeDb = process.env.CIVICPULSE_DB || path.join(ROOT_DIR, 'data', 'demo-runtime.sqlite');
-  const resetMinutes = Math.max(5, Number(process.env.DEMO_RESET_MINUTES || 60));
+  const rawAuto = process.env.DEMO_AUTO_RESET;
+  const rawMinutes = process.env.DEMO_RESET_MINUTES;
+  const autoResetEnabled =
+    rawAuto !== '0' &&
+    rawAuto !== 'false' &&
+    (rawMinutes === undefined ? true : Number(rawMinutes) > 0);
+  const resetMinutes = autoResetEnabled ? Math.max(5, Number(rawMinutes || 60)) : 0;
   return {
     enabled: isDemoMode(),
+    autoResetEnabled,
     goldenDb,
     runtimeDb,
     resetMinutes,
-    nextResetAt: new Date(Date.now() + resetMinutes * 60 * 1000).toISOString()
+    nextResetAt: autoResetEnabled ? new Date(Date.now() + resetMinutes * 60 * 1000).toISOString() : null
   };
 }
 
@@ -58,7 +65,14 @@ export function startDemoAutoReset() {
   const cfg = getDemoConfig();
   if (!cfg.enabled) return;
   resetDemoDatabase();
-  if (_resetTimer) clearInterval(_resetTimer);
+  if (_resetTimer) {
+    clearInterval(_resetTimer);
+    _resetTimer = null;
+  }
+  if (!cfg.autoResetEnabled) {
+    console.log('[CivicPulse DEMO] Auto-reset timer is disabled (static placeholder demo mode).');
+    return;
+  }
   _resetTimer = setInterval(() => {
     try {
       resetDemoDatabase();
@@ -74,9 +88,12 @@ export function getDemoStatus() {
   const cfg = getDemoConfig();
   return {
     demoMode: cfg.enabled,
+    autoResetEnabled: cfg.autoResetEnabled,
     resetIntervalMinutes: cfg.resetMinutes,
     lastResetAt: _lastResetAt,
-    disclaimer: 'Open-Source Proof-of-Concept Demo Sandbox. Sample data resets automatically every hour.'
+    disclaimer: cfg.autoResetEnabled
+      ? `Open-Source Research Proof-of-Concept Demo (City of Civic Falls). Sample data resets automatically every ${cfg.resetMinutes} minutes.`
+      : 'Open-Source Research Proof-of-Concept Demo (City of Civic Falls). Automatic reset timer is disabled.'
   };
 }
 

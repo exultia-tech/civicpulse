@@ -4,6 +4,9 @@
 
 Consolidates municipal web publishing, agendas & minutes, resident alerts, 311 service requests, public records (FOIA), dynamic online forms, and class/facility registration into a single lightweight codebase. Runs locally in 1 second on **Node.js 22+** with built-in `node:sqlite`, deploys cleanly to **Google Cloud Run**, Fly.io, Render, or self-hosted VMs/Docker, and plugs straight into **Microsoft 365 / SharePoint Online** or **Google Cloud Storage** so agencies always own their data and storage.
 
+> **Research & Proof-of-Concept Disclaimer**
+> CivicPulse is published strictly as open-source civic-tech research and a reference architecture using fictional placeholder data for the **City of Civic Falls**. It is **not** turnkey production municipal software and carries **no warranty** under the [MIT License](LICENSE). Do not deploy it to handle real municipal records, resident PII, or payments without completing the production hardening checklist below.
+
 ![CivicPulse Citizen Portal](docs/screenshots/01-citizen-portal-city.png)
 
 ---
@@ -70,11 +73,13 @@ npm start
 - **RSS / iCalendar Feeds**: `/feeds/news.xml`, `/feeds/alerts.xml`, `/feeds/bids.xml`, `/feeds/calendar.ics`
 
 ### Isolated Public Demo Sandbox Mode
-Run with an ephemeral hourly-resetting database, per-IP rate limiting, `noindex` headers, and lockdown guards (`DEMO_MODE=1`):
+Run with an ephemeral resetting database, per-IP rate limiting, `noindex` headers, and lockdown guards (`DEMO_MODE=1`):
 
 ```bash
 npm run start:demo
 ```
+
+To disable the periodic reset timer (static placeholder demo mode), set `DEMO_AUTO_RESET=0` and `DEMO_RESET_MINUTES=0`.
 
 See [deploy/DEMO-DEPLOY.md](deploy/DEMO-DEPLOY.md) for Docker, Google Cloud Run, Fly.io, and Render deployment blueprints.
 
@@ -121,6 +126,16 @@ gcloud builds submit --config cloudbuild.yaml \
   --project=YOUR_GCP_PROJECT \
   --substitutions=_REGION=us-central1,_SERVICE=civicpulse
 ```
+
+## Production Hardening Checklist (For Forks)
+
+If a municipality or organization forks this reference architecture for real-world deployment, complete these steps before production use:
+
+1. **Managed HA Database:** Replace local SQLite with managed PostgreSQL (e.g., Cloud SQL) with automated encrypted backups, point-in-time recovery, and connection pooling.
+2. **Enterprise Identity & SSO:** Replace local demo passwords with OIDC / SAML SSO (e.g., Microsoft Entra ID) and MFA for staff and residents.
+3. **Hosted PCI Checkout:** Never collect or store payment card data directly; integrate a third-party hosted checkout redirect/webhook for program fees and facility rentals.
+4. **Verified Outbound Messaging:** Connect alerts and broadcasts to authenticated SMTP/SES/SendGrid and an A2P-compliant SMS provider rather than the local outbox stub.
+5. **Independent Audits:** Perform third-party penetration testing, load testing, public-records retention review, and an independent WCAG 2.1/2.2 Level AA audit (per DOJ Title II requirements).
 
 ## License
 

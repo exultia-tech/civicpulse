@@ -1,12 +1,13 @@
 import { escapeHtml } from '../lib/sanitizer.mjs';
-import { isDemoMode } from '../lib/demo-mode.mjs';
+import { getDemoConfig } from '../lib/demo-mode.mjs';
 
 export function renderCitizenPortalHtml(db) {
   const settings = Object.fromEntries(db.prepare('SELECT key, value FROM site_settings').all().map((r) => [r.key, r.value]));
   const siteName = settings.site_name || 'City of Civic Falls';
   const tagline = settings.tagline || 'Open, Accessible Municipal Government';
   const initials = siteName.replace(/^City of\s+/i, '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'OG';
-  const demo = isDemoMode();
+  const demoCfg = getDemoConfig();
+  const demo = demoCfg.enabled;
 
   return `<!doctype html>
 <html lang="en">
@@ -25,7 +26,7 @@ export function renderCitizenPortalHtml(db) {
   <div role="region" aria-label="Unofficial Proof of Concept Demo Notice" style="background:#ffbe2e;color:#111827;padding:0.55rem 1rem;border-block-end:2px solid #92400e;font-size:0.88rem;">
     <div style="max-inline-size:var(--container-max);margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
       <div>
-        <strong>UNOFFICIAL OPEN-SOURCE PROOF-OF-CONCEPT DEMO</strong> — Populated with public records for <strong>City Council evaluation</strong>. Not an official city website. Isolated sandbox resets hourly.
+        <strong>OPEN-SOURCE RESEARCH PROOF-OF-CONCEPT DEMO</strong> — Fictional <strong>City of Civic Falls</strong> placeholder data. Not an official city website. ${demoCfg.autoResetEnabled ? `Isolated sandbox resets every ${demoCfg.resetMinutes} minutes.` : 'Automatic reset timer is disabled.'}
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
         <button type="button" id="btn-council-brief" style="background:#0b2d52;color:#ffffff;border:0;border-radius:0.35rem;padding:0.35rem 0.75rem;font:inherit;font-weight:700;cursor:pointer;">Council Executive Brief &amp; Cost Comparison</button>
